@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Повторить у себя · hermes-lab</title>
+<meta name="description" content="Минимальная связь двух Hermes и полная лаборатория с проверкой текста, файлов и рендера.">
+<link rel="stylesheet" href="assets/style.css">
+<style>.toc a::before{flex:none;white-space:nowrap}</style>
+<script defer src="assets/docs.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">К статье</a>
+<div class="layout">
+<aside>
+<div class="mast"><a class="brand" href="index.html"><span aria-hidden="true">[λ]</span> hermes-lab</a><button hidden aria-controls="menu" aria-expanded="false">Оглавление</button></div>
+<div id="menu">
+<nav class="pages" aria-label="Страницы"><a href="index.html">Обзор</a>
+<a href="lab.html">Лаборатория</a>
+<a href="hermes.html">Два Hermes</a>
+<a href="workflow.html">Kanban</a>
+<a href="link.html">Связь</a>
+<a href="reproduce.html" aria-current="page">Как повторить</a>
+<a href="decisions.html">Решения</a>
+<a href="troubleshooting.html">Диагностика</a></nav>
+<div class="local"><div class="label">На странице <span id="count"></span></div>
+<nav class="toc" aria-label="На странице"><a href="#подготовьте-машины">Подготовьте машины</a>
+<a href="#поднимите-мосты">Поднимите мосты</a>
+<a href="#соберите-локальный-текст">Соберите локальный текст</a>
+<a href="#добавьте-файлы-и-рендер">Добавьте файлы и рендер</a>
+<a href="#что-записать-в-акт-приёмки">Что записать в акт приёмки</a></nav></div>
+</div>
+</aside>
+<main id="main" tabindex="-1">
+<article>
+<header><div class="eyebrow">06 / 08 · Как повторить</div>
+<h1>Повторить у себя</h1><p class="lead"><strong>Минимум</strong> — две установки Hermes, по работающей текстовой модели у каждого получателя и один SSH-канал для переписки A2A. Выберите этот путь, если хотите получать второе мнение. Видеокарта не обязательна, когда у обоих агентов уже есть подходящие провайдеры.</p></header>
+<p><strong>Полная схема</strong> добавляет обмен файлами через drop и отдельный туннель к ComfyUI. По умолчанию мост Nord использует DeepSeek. Раздел о локальном тексте нужен только для Qwen: если выбрали его для моста, выполните этот раздел до проверки сообщений. Распознавание речи можно добавить независимо в конце.</p>
+<figure><a href="assets/diagrams/reproduce-pipeline.svg"><img src="assets/diagrams/reproduce-pipeline.svg" alt="Как повторить стенд. Увеличить схему"></a><figcaption>Сначала настрой локальные модели по очереди, затем SSH, A2A и при необходимости drop. В конце проверь каждый канал отдельно.</figcaption></figure>
+
+<h2 id="подготовьте-машины">Подготовьте машины</h2>
+<p>Начните в доверенной локальной сети. Установите Hermes на обе машины и проверьте короткий диалог у каждого выбранного провайдера. Уточните, куда провайдер передаёт данные. Для первого испытания используйте вымышленный текст. Не переносите рабочие профили, память, историю, подключения MCP или чужие ключи.</p>
+<p>На Windows подготовьте OpenSSH Server и отдельную учётную запись <code>&lt;PEER_USER&gt;</code> без интерактивных сеансов. На Mac создайте для неё новую пару ключей. На сервер передайте только публичную часть. По консоли Windows независимо сверьте ключ хоста и закрепите его на Mac для точного имени <code>&lt;LAB_HOST&gt;</code> и порта <code>&lt;SSH_PORT&gt;</code>.</p>
+<p>Для минимальной сборки из <a href="link.html">политики SSH</a> оставьте только цель <code>127.0.0.1:9900</code> и обратный слушатель <code>127.0.0.1:9902</code>. Проверьте фактические ограничения для этой учётной записи, включая запрет команд. Не открывайте <code>9900</code>, <code>9910</code> или <code>8188</code> в домашнюю сеть или в интернет даже на время проверки.</p>
+<h2 id="поднимите-мосты">Поднимите мосты</h2>
+<p>У каждого получателя выделите чистый каталог <code>HERMES_HOME</code> для шлюза. В отдельном окружении проверьте путь, настройте модель, включите адаптер A2A и ограничьте его loopback. Укажите имя <code>nord</code> и порт <code>9900</code> на Windows, имя <code>grom</code> и порт <code>9902</code> на Mac. Для начала выключите память, профиль пользователя и все наборы инструментов входящего адаптера.</p>
+<p>Для DeepSeek на Nord проверьте в <code>&lt;BRIDGE_HOME&gt;/config.yaml</code> настройки <code>model.provider: deepseek</code> и <code>model.default: deepseek-flash</code>. Сохраните <code>DEEPSEEK_API_KEY</code> в <code>&lt;BRIDGE_HOME&gt;/.env</code>. Порт <code>8080</code> не нужен. Текст уходит в облако, поэтому не отправляйте секреты и рабочие данные.</p>
+<p>Для A2A создайте два разных секрета для противоположных направлений. Доставьте их нужным клиентам и получателям через защищённый канал вне чата. Храните их в закрытых локальных файлах, не в примерах репозитория. В том же окружении перед запуском проверьте обе секции списка инструментов, включая плагины.</p>
+<pre><code class="language-bash">hermes config path
+hermes tools list --platform a2a
+hermes gateway run
+</code></pre>
+<p>Проверьте карточку каждого моста сначала на его машине. В обычных чатах отдельно настройте исходящие клиенты. На Mac укажите соответствующий ключ в профиле SSH. Ниже фрагмент команды для уже подготовленной конфигурации. Замените обозначения в кавычках своими значениями. Оставьте соединение открытым.</p>
+<pre><code class="language-bash">ssh -N -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
+  -L 127.0.0.1:9901:127.0.0.1:9900 \
+  -R 127.0.0.1:9902:127.0.0.1:9902 \
+  -p '&lt;SSH_PORT&gt;' '&lt;PEER_USER&gt;@&lt;LAB_HOST&gt;'
+</code></pre>
+<p>Теперь получите карточки по проброшенным адресам. Для каждого направления вызовите <code>ListTasks</code> без токена, с токеном обратного направления и с правильным токеном. Ожидаемые результаты — <code>401</code>, <code>401</code>, затем <code>200</code> с полем <code>result</code>. Дайте каждой стороне разный нейтральный вопрос. Сверьте ответ, <code>TASK_STATE_COMPLETED</code> и результат <code>GetTask</code>. На этом минимальную сборку можно считать принятой.</p>
+<h2 id="соберите-локальный-текст">Соберите локальный текст</h2>
+<p>На Windows x64 проверьте драйвер NVIDIA через <code>nvidia-smi</code>. Подготовьте PowerShell 5.1 или новее, Python и 7-Zip x64. Выберите пустой абсолютный каталог <code>&lt;LAB_ROOT&gt;</code> вне Git. Оставьте место не только для загрузок, но и для распаковки, промежуточных файлов и результатов. Исправьте пути во всех используемых обёртках, а не только в YAML.</p>
+<p>Возьмите сервер llama.cpp для Windows CUDA и соответствующий архив cudart одной сборки. Распакуйте рядом и проверьте, что <code>llama-server.exe --list-devices</code> видит CUDA0. Для GGUF выберите доверенную ревизию, проверьте лицензию, размеры частей и SHA-256 по данным издателя. Текстовых весов в перечне загрузок ниже нет.</p>
+<p>В частной копии настроек задайте новый ключ и <code>127.0.0.1:8080</code>. Освободите GPU по <a href="lab.html">правилам переключения</a>. Выберите файл Qwen3.8-27B Q3_K_XL, кеш <code>q4_0</code> и подходящий объём контекста. После загрузки модели запросите <code>/health</code> и <code>/v1/models</code> без ключа. Затем через настроенный клиент с ключом получите список моделей и ответ на короткий вопрос. Не публикуйте командную строку сервера: в ней может оказаться ключ.</p>
+<p>Для локального режима моста нужен контекст не меньше 64K. Сохраните ключ сервера как <code>NORD_LOCAL_LLM_KEY</code> в <code>&lt;BRIDGE_HOME&gt;/.env</code>, выберите <code>custom/qwen3.8-27b</code> с адресом <code>http://127.0.0.1:8080/v1</code> и перезапустите мост Nord. Повторите проверку сообщения с Mac.</p>
+<h2 id="добавьте-файлы-и-рендер">Добавьте файлы и рендер</h2>
+<p>Для drop расширьте права только у личности связи: разрешите цель <code>9910</code> и обратный слушатель <code>9912</code> на loopback. Поднимите собственный drop на каждой машине с явным <code>--host 127.0.0.1</code>. Добавьте к параметрам SSH перед адресом назначения следующие перенаправления:</p>
+<pre><code class="language-text">-L 127.0.0.1:9911:127.0.0.1:9910
+-R 127.0.0.1:9912:127.0.0.1:9910
+</code></pre>
+<p>На Nord выполните <code>python drop.py ping --peer grom</code>, на Mac проверьте сторону <code>nord</code>. Передайте тестовый файл под уникальным именем и сравните полные суммы на отправителе и получателе. Доступ к каталогу согласуйте с оператором, а не с текстовым агентом.</p>
+<p>В таблице — прямые ссылки из <code>artifacts.lock.json</code> стенда. До запуска или распаковки сравните размер и результат <code>Get-FileHash -Algorithm SHA256</code> с доверенной контрольной суммой выбранной ревизии. Если эталона нет, сначала получите его у поставщика. Одного совпадения размеров недостаточно.</p>
+<div class="table-wrap" role="region" aria-label="Таблица данных" tabindex="0"><table>
+<thead>
+<tr>
+<th>Загрузка</th>
+<th style="text-align: right;">Байт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Comfy-Org/ComfyUI/releases/download/v0.48.0/ComfyUI_windows_portable_nvidia.7z">ComfyUI portable NVIDIA</a></td>
+<td style="text-align: right;">2 049 102 226</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/5b4408e59397a4a37ccb46afe426d8ed86379441/flux-2-klein-4b-fp8.safetensors">FLUX.2 Klein FP8</a></td>
+<td style="text-align: right;">4 070 624 520</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/Comfy-Org/flux2-klein/resolve/5b3abca5c0dc1ecd4eaf3340868d09063fc1c965/split_files/text_encoders/qwen_3_4b.safetensors">Qwen3 4B</a></td>
+<td style="text-align: right;">8 044 982 048</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/Comfy-Org/flux2-dev/resolve/9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7/split_files/vae/flux2-vae.safetensors">VAE Klein</a></td>
+<td style="text-align: right;">336 213 556</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/diffusion_models/z_image_turbo_bf16.safetensors">Z-Image Turbo, дополнительно</a></td>
+<td style="text-align: right;">12 309 866 400</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors">VAE Z-Image</a></td>
+<td style="text-align: right;">335 304 388</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip">whisper.cpp CPU</a></td>
+<td style="text-align: right;">9 168 428</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q5_0.bin">large-v3-turbo-q5_0</a></td>
+<td style="text-align: right;">574 041 195</td>
+</tr>
+<tr>
+<td><a href="https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip">FFmpeg essentials</a></td>
+<td style="text-align: right;">119 467 219</td>
+</tr>
+</tbody>
+</table></div>
+<p>Разложите веса под <code>Models/Image</code> по каталогам <code>diffusion_models</code>, <code>text_encoders</code> и <code>vae</code>. Укажите базу в <code>model-paths.yaml</code>, выходной каталог — <code>Output</code>. После окончания текстовых запросов остановите текст и запустите ComfyUI с <code>--listen 127.0.0.1 --port 8188</code>. Сначала получите PNG локально. Для речи отдельно проверьте свои WAV и MP3 в <code>Speech</code>.</p>
+<p>Для рендера используйте отдельную личность <code>&lt;USER&gt;</code> с собственным ключом и единственной разрешённой целью <code>127.0.0.1:8188</code>. В новом соединении с теми же проверками хоста задайте <code>-L 127.0.0.1:18188:127.0.0.1:8188</code>. Отправьте с Mac граф Klein с новым seed. После проверки результата закройте только этот туннель и убедитесь, что через <code>18188</code> сервис больше недоступен.</p>
+<h2 id="что-записать-в-акт-приёмки">Что записать в акт приёмки</h2>
+<p>Проверяйте текст и изображения в разные моменты. Зафиксируйте режим, версию, направление и результат каждого опыта. В закрытой записи оставьте идентификаторы для диагностики, в публичной — только обезличенный итог.</p>
+<ul>
+<li>Текст: <code>/health</code> отвечает 200, <code>/v1/models</code> без ключа возвращает 401, с ключом работает реальный чат.</li>
+<li>A2A: обе задачи завершены, ответы соответствуют вопросам, чужие токены отвергнуты.</li>
+<li>Drop: выбран правильный получатель, <code>ping</code> успешен, полные SHA-256 совпали.</li>
+<li>Рендер: <code>/system_stats</code> показывает ожидаемую GPU, очередь до запуска пуста, по <code>prompt_id</code> найден результат, PNG открывается и соответствует графу.</li>
+</ul>
+<p>Это инструкция для собственной проверки, не протокол чистой установки. Исходный bootstrap покрывает только изображения. Не публикуйте <code>.env</code>, ключи, рабочие профили и архивы с персональными настройками.</p>
+</article>
+<nav class="pager" aria-label="Переходы"><div><a href="link.html">← Связь</a></div><div><a href="decisions.html">Решения →</a></div></nav>
+<footer>Срез на 13.12.2026. <a href="#top">Наверх ↑</a></footer>
+</main>
+</div>
+</body>
+</html>

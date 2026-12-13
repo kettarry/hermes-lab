@@ -1,0 +1,17 @@
+$ErrorActionPreference = 'Stop'
+$cfg = @{}
+foreach ($line in Get-Content -Encoding UTF8 (Join-Path $PSScriptRoot 'llm.env')) {
+    if ($line -match '^(LLM_[A-Z_]+)=(.*)$') { $cfg[$Matches[1]] = $Matches[2] }
+}
+if ([string]::IsNullOrWhiteSpace($cfg.LLM_API_KEY)) { throw 'Set a private API key' }
+if ($cfg.LLM_BIND -ne '127.0.0.1') { throw 'Loopback only' }
+if (-not (Test-Path -LiteralPath $cfg.LLM_MODEL -PathType Leaf)) { throw 'Missing GGUF' }
+if (Get-NetTCPConnection -State Listen | Where-Object { $_.LocalPort -in 8188,$cfg.LLM_PORT }) {
+    throw 'Check running services first'
+}
+& (Join-Path $PSScriptRoot 'LLM/bin/llama.cpp/llama-server.exe') `
+    --host 127.0.0.1 --port $cfg.LLM_PORT --model $cfg.LLM_MODEL --alias $cfg.LLM_ALIAS `
+    --ctx-size $cfg.LLM_CTX --parallel 1 --n-gpu-layers 999 --jinja --no-webui `
+    --flash-attn on --cache-type-k $cfg.LLM_KV --cache-type-v $cfg.LLM_KV `
+    --reasoning off --api-key $cfg.LLM_API_KEY
+exit $LASTEXITCODE

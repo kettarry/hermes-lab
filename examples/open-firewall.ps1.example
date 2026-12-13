@@ -1,0 +1,4 @@
+# Preview only. Do not expose application ports.
+New-NetFirewallRule -WhatIf -DisplayName 'Lab SSH' -Direction Inbound `
+    -Action Allow -Profile Private -Protocol TCP -LocalPort '<SSH_PORT>' `
+    -RemoteAddress '<LAN_NETWORK>/24'

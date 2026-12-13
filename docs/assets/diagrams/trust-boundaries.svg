@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ru" role="img" aria-labelledby="title desc" viewBox="0 0 1200 700" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14"><title id="title">Границы доверия</title><desc id="desc">Целевая политика: разные SSH-личности для рендера и обмена, без сессий. Сервисы не публикуются в интернете.</desc><rect width="1200" height="700" fill="#151a21"/>
+<defs><marker id="m6fb3d2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#6fb3d2"/></marker></defs>
+<defs><marker id="m7fc8a9" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#7fc8a9"/></marker></defs>
+<defs><marker id="me0a45c" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#e0a45c"/></marker></defs>
+<rect x="32" y="124" width="320" height="334" rx="8" fill="none" stroke="#d98c8c" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="392" y="124" width="416" height="334" rx="8" fill="none" stroke="#d98c8c" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="848" y="124" width="320" height="334" rx="8" fill="none" stroke="#d98c8c" stroke-width="1.5" stroke-dasharray="7 5"/>
+<path d="M410 229 L338 229" stroke="#7fc8a9" stroke-width="2" marker-end="url(#m7fc8a9)"/>
+<path d="M410 356 L338 356" stroke="#6fb3d2" stroke-width="2" marker-end="url(#m6fb3d2)"/>
+<path d="M336 384 L408 384" stroke="#6fb3d2" stroke-width="2" marker-end="url(#m6fb3d2)"/>
+<path d="M864 229 L792 229" stroke="#7fc8a9" stroke-width="2" marker-end="url(#m7fc8a9)"/>
+<path d="M864 356 L792 356" stroke="#6fb3d2" stroke-width="2" marker-end="url(#m6fb3d2)"/>
+<path d="M790 384 L862 384" stroke="#6fb3d2" stroke-width="2" marker-end="url(#m6fb3d2)"/>
+<rect x="48" y="186" width="288" height="86" rx="8" fill="#0e1116" stroke="#7fc8a9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="410" y="186" width="380" height="86" rx="8" fill="#0e1116" stroke="#7fc8a9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="864" y="186" width="288" height="86" rx="8" fill="#0e1116" stroke="#7fc8a9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="48" y="310" width="288" height="118" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="410" y="310" width="380" height="118" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="864" y="310" width="288" height="118" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="32" y="528" width="752" height="88" rx="8" fill="#0e1116" stroke="#d98c8c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="816" y="528" width="352" height="88" rx="8" fill="#0e1116" stroke="#d98c8c" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="32" y="40" fill="#e0a45c" font-weight="700" text-anchor="start">04    /    ГРАНИЦЫ ДОВЕРИЯ</text>
+<text x="1168" y="40" fill="#a5afbe" font-weight="400" text-anchor="end">hermes-lab    /    13.12.2026</text>
+<text x="32" y="90" fill="#a5afbe" font-weight="700" text-anchor="start">ЦЕЛЕВАЯ ПОЛИТИКА    /    Права действующей конфигурации нужно проверить отдельно</text>
+<text x="52" y="160" fill="#d98c8c" font-weight="700" text-anchor="start">WINDOWS · LOOPBACK</text>
+<text x="412" y="160" fill="#d98c8c" font-weight="700" text-anchor="start">SSH-ТУННЕЛЬ · ДВЕ ЛИЧНОСТИ</text>
+<text x="868" y="160" fill="#d98c8c" font-weight="700" text-anchor="start">MAC · LOOPBACK</text>
+<text x="68" y="221.5" fill="#7fc8a9" font-weight="700" text-anchor="start">ComfyUI · API :8188</text>
+<text x="68" y="246.5" fill="#e6eaf0" font-weight="400" text-anchor="start">Не инструмент моста</text>
+<text x="430" y="221.5" fill="#7fc8a9" font-weight="700" text-anchor="start">render · только :8188</text>
+<text x="430" y="246.5" fill="#e6eaf0" font-weight="400" text-anchor="start">Только -L · отдельный ключ</text>
+<text x="884" y="221.5" fill="#7fc8a9" font-weight="700" text-anchor="start">Клиент · :18188</text>
+<text x="884" y="246.5" fill="#e6eaf0" font-weight="400" text-anchor="start">Граф и PNG</text>
+<text x="68" y="349.0" fill="#6fb3d2" font-weight="700" text-anchor="start">Отдельный bridge home · :9900</text>
+<text x="68" y="374.0" fill="#e6eaf0" font-weight="400" text-anchor="start">A2A без инструментов и памяти</text>
+<text x="68" y="399.0" fill="#e6eaf0" font-weight="400" text-anchor="start">drop :9910 — отдельный сервис</text>
+<text x="430" y="349.0" fill="#6fb3d2" font-weight="700" text-anchor="start">peer · A2A-текст и drop</text>
+<text x="430" y="374.0" fill="#e6eaf0" font-weight="400" text-anchor="start">PermitOpen    :9900 / :9910</text>
+<text x="430" y="399.0" fill="#e6eaf0" font-weight="400" text-anchor="start">PermitListen    :9902 / :9912</text>
+<text x="884" y="349.0" fill="#6fb3d2" font-weight="700" text-anchor="start">Клиенты · :9901 / :9911</text>
+<text x="884" y="374.0" fill="#e6eaf0" font-weight="400" text-anchor="start">A2A · :9902</text>
+<text x="884" y="399.0" fill="#e6eaf0" font-weight="400" text-anchor="start">drop · :9910</text>
+<text x="32" y="498" fill="#e6eaf0" font-weight="700" text-anchor="start">Для обеих личностей: MaxSessions 0 · без TTY · разные ключи · проверка ключа хоста</text>
+<text x="52" y="564.5" fill="#d98c8c" font-weight="700" text-anchor="start">ЗАПРЕЩЕНО</text>
+<text x="52" y="589.5" fill="#e6eaf0" font-weight="400" text-anchor="start">Shell, произвольный доступ к файловой системе, передача секретов и установка ПО.</text>
+<text x="836" y="564.5" fill="#d98c8c" font-weight="700" text-anchor="start">ВНЕ СХЕМЫ    /    ИНТЕРНЕТ</text>
+<text x="836" y="589.5" fill="#e6eaf0" font-weight="400" text-anchor="start">Порты на роутере не открывать.</text>
+<text x="32" y="666" fill="#d98c8c" font-weight="700" text-anchor="start">Пунктир · граница доступа</text>
+<text x="410" y="666" fill="#7fc8a9" font-weight="700" text-anchor="start">render · только API ComfyUI</text>
+<text x="788" y="666" fill="#6fb3d2" font-weight="700" text-anchor="start">peer · обмен в обе стороны</text>
+</svg>

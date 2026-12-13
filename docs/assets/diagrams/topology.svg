@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ru" role="img" aria-labelledby="title desc" viewBox="0 0 1200 700" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14"><title id="title">Связь между хостами</title><desc id="desc">С Mac на Nord идут запросы рендера, A2A и drop. С Nord на Mac идут текст и файлы по обратным туннелям. GPU и веса на Nord.</desc><rect width="1200" height="700" fill="#151a21"/>
+<defs><marker id="m6fb3d2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#6fb3d2"/></marker></defs>
+<defs><marker id="m7fc8a9" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#7fc8a9"/></marker></defs>
+<defs><marker id="me0a45c" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#e0a45c"/></marker></defs>
+<rect x="32" y="72" width="392" height="550" rx="12" stroke="#e0a45c" stroke-width="2" fill="none"/>
+<rect x="46" y="128" width="364" height="402" rx="8" fill="none" stroke="#d98c8c" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="776" y="72" width="392" height="550" rx="12" stroke="#a5afbe" stroke-width="2" fill="none"/>
+<rect x="790" y="128" width="364" height="402" rx="8" fill="none" stroke="#d98c8c" stroke-width="1.5" stroke-dasharray="7 5"/>
+<path d="M804 200 L398 200" stroke="#7fc8a9" stroke-width="2" marker-end="url(#m7fc8a9)"/>
+<path d="M396 270 L802 270" stroke="#6fb3d2" stroke-width="2" marker-end="url(#m6fb3d2)"/>
+<path d="M804 340 L398 340" stroke="#6fb3d2" stroke-width="2" marker-end="url(#m6fb3d2)"/>
+<path d="M396 410 L802 410" stroke="#6fb3d2" stroke-width="2" marker-end="url(#m6fb3d2)"/>
+<path d="M804 480 L398 480" stroke="#6fb3d2" stroke-width="2" marker-end="url(#m6fb3d2)"/>
+<rect x="60" y="176" width="336" height="48" rx="8" fill="#0e1116" stroke="#7fc8a9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="804" y="176" width="336" height="48" rx="8" fill="#0e1116" stroke="#7fc8a9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="60" y="246" width="336" height="48" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="804" y="246" width="336" height="48" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="60" y="313" width="336" height="54" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="804" y="316" width="336" height="48" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="60" y="386" width="336" height="48" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="804" y="386" width="336" height="48" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="60" y="456" width="336" height="48" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="804" y="456" width="336" height="48" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="32" y="40" fill="#e0a45c" font-weight="700" text-anchor="start">01    /    СВЯЗЬ МЕЖДУ ХОСТАМИ</text>
+<text x="1168" y="40" fill="#a5afbe" font-weight="400" text-anchor="end">hermes-lab    /    13.12.2026</text>
+<text x="56" y="106" fill="#e0a45c" font-weight="700" text-anchor="start">NORD    /    WINDOWS 11</text>
+<text x="64" y="155" fill="#d98c8c" font-weight="700" text-anchor="start">LOOPBACK     127.0.0.1</text>
+<text x="800" y="106" fill="#a5afbe" font-weight="700" text-anchor="start">GROM    /    MACBOOK</text>
+<text x="808" y="155" fill="#d98c8c" font-weight="700" text-anchor="start">LOOPBACK     127.0.0.1</text>
+<text x="600" y="106" fill="#6fb3d2" font-weight="700" text-anchor="middle">ДОВЕРЕННАЯ LAN</text>
+<text x="600" y="150" fill="#e6eaf0" font-weight="400" text-anchor="middle">SSH с Mac на Nord</text>
+<text x="80" y="205.0" fill="#7fc8a9" font-weight="700" text-anchor="start">ComfyUI    127.0.0.1:8188</text>
+<text x="824" y="205.0" fill="#7fc8a9" font-weight="700" text-anchor="start">Клиент ComfyUI    :18188</text>
+<text x="600" y="189" fill="#7fc8a9" font-weight="700" text-anchor="middle">−L    /    рендер</text>
+<text x="80" y="275.0" fill="#6fb3d2" font-weight="700" text-anchor="start">Hermes Nord · default    →    :9902</text>
+<text x="824" y="275.0" fill="#6fb3d2" font-weight="700" text-anchor="start">Hermes · a2a-bridge    :9902</text>
+<text x="600" y="259" fill="#6fb3d2" font-weight="700" text-anchor="middle">−R    /    A2A</text>
+<text x="80" y="334" fill="#6fb3d2" font-weight="700" text-anchor="start">Мост :9900 · отдельный home</text>
+<text x="80" y="356" fill="#e6eaf0" font-weight="400" text-anchor="start">DeepSeek по умолчанию</text>
+<text x="824" y="345.0" fill="#6fb3d2" font-weight="700" text-anchor="start">Клиент A2A    :9901</text>
+<text x="600" y="329" fill="#6fb3d2" font-weight="700" text-anchor="middle">−L    /    A2A</text>
+<text x="80" y="415.0" fill="#6fb3d2" font-weight="700" text-anchor="start">Клиент drop    :9912</text>
+<text x="824" y="415.0" fill="#6fb3d2" font-weight="700" text-anchor="start">Хранилище drop    :9910</text>
+<text x="600" y="399" fill="#6fb3d2" font-weight="700" text-anchor="middle">−R    /    файлы</text>
+<text x="80" y="485.0" fill="#6fb3d2" font-weight="700" text-anchor="start">Хранилище drop    :9910</text>
+<text x="824" y="485.0" fill="#6fb3d2" font-weight="700" text-anchor="start">Клиент drop    :9911</text>
+<text x="600" y="469" fill="#6fb3d2" font-weight="700" text-anchor="middle">−L    /    файлы</text>
+<text x="56" y="566" fill="#7fc8a9" font-weight="700" text-anchor="start">RTX 4080 · 16 ГБ    /    GPU и веса на Nord</text>
+<text x="56" y="594" fill="#d98c8c" font-weight="400" text-anchor="start">Qwen :8080 — локальный вариант, сейчас выключен</text>
+<text x="800" y="566" fill="#e6eaf0" font-weight="700" text-anchor="start">Mac передаёт граф и получает PNG</text>
+<text x="800" y="594" fill="#a5afbe" font-weight="400" text-anchor="start">Копия весов не нужна</text>
+<text x="600" y="570" fill="#d98c8c" font-weight="700" text-anchor="middle">Входящие подключения</text>
+<text x="600" y="594" fill="#a5afbe" font-weight="400" text-anchor="middle">Без проброса на роутере</text>
+<text x="32" y="666" fill="#d98c8c" font-weight="700" text-anchor="start">Пунктир · граница loopback</text>
+<text x="410" y="666" fill="#6fb3d2" font-weight="700" text-anchor="start">Стрелка · запрос, не ответ</text>
+<text x="788" y="666" fill="#a5afbe" font-weight="700" text-anchor="start">−L на Mac   /   −R на Nord</text>
+</svg>

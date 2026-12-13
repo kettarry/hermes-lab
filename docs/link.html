@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Связь и доступ: порты, туннели, границы · hermes-lab</title>
+<meta name="description" content="Кто открывает соединение, где заканчивается SSH и почему карточка агента не гарантирует ответ.">
+<link rel="stylesheet" href="assets/style.css">
+<style>.toc a::before{flex:none;white-space:nowrap}</style>
+<script defer src="assets/docs.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">К статье</a>
+<div class="layout">
+<aside>
+<div class="mast"><a class="brand" href="index.html"><span aria-hidden="true">[λ]</span> hermes-lab</a><button hidden aria-controls="menu" aria-expanded="false">Оглавление</button></div>
+<div id="menu">
+<nav class="pages" aria-label="Страницы"><a href="index.html">Обзор</a>
+<a href="lab.html">Лаборатория</a>
+<a href="hermes.html">Два Hermes</a>
+<a href="workflow.html">Kanban</a>
+<a href="link.html" aria-current="page">Связь</a>
+<a href="reproduce.html">Как повторить</a>
+<a href="decisions.html">Решения</a>
+<a href="troubleshooting.html">Диагностика</a></nav>
+<div class="local"><div class="label">На странице <span id="count"></span></div>
+<nav class="toc" aria-label="На странице"><a href="#карта-портов">Карта портов</a>
+<a href="#две-личности-ssh">Две личности SSH</a>
+<a href="#как-проверить-сообщение-a2a">Как проверить сообщение A2A</a>
+<a href="#что-разрешает-drop">Что разрешает drop</a></nav></div>
+</div>
+</aside>
+<main id="main" tabindex="-1">
+<article>
+<header><div class="eyebrow">05 / 08 · Связь</div>
+<h1>Связь и доступ: порты, туннели, границы</h1><p class="lead">Направление вопроса и направление SSH-соединения могут не совпадать. Даже когда вопрос задаёт Nord, соединение устанавливает Mac. Поэтому при разрыве связи на ноутбуке может исчезнуть порт на Windows. Для диагностики сначала определите, где работает сам сервис, а где находился только вход в туннель.</p></header>
+<h2 id="карта-портов">Карта портов</h2>
+<p>Все прикладные точки перенаправлений в таблице привязаны к <code>127.0.0.1</code> своей машины. Служба SSH на Windows принимает соединения отдельно — на <code>&lt;SSH_PORT&gt;</code>. Статус относится к срезу 13.12.2026 со стороны Nord. На Mac список процессов заново не снимали.</p>
+<div class="table-wrap" role="region" aria-label="Таблица данных" tabindex="0"><table>
+<thead>
+<tr>
+<th>Порт</th>
+<th>Где</th>
+<th>Назначение</th>
+<th>Наблюдение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9900</td>
+<td>Nord</td>
+<td>Входящий Hermes Gateway</td>
+<td>Карточка <code>nord</code> доступна</td>
+</tr>
+<tr>
+<td>9901</td>
+<td>Mac</td>
+<td><code>-L</code> к Nord:9900</td>
+<td>По схеме</td>
+</tr>
+<tr>
+<td>9902</td>
+<td>Nord</td>
+<td><code>-R</code> к Mac:9902, мост Grom</td>
+<td>Получен ответ на задачу</td>
+</tr>
+<tr>
+<td>9910</td>
+<td>Обе машины</td>
+<td>Собственный drop каждой стороны</td>
+<td>На Nord слушает; Mac проверен через 9912</td>
+</tr>
+<tr>
+<td>9911</td>
+<td>Mac</td>
+<td><code>-L</code> к Nord:9910</td>
+<td>По схеме</td>
+</tr>
+<tr>
+<td>9912</td>
+<td>Nord</td>
+<td><code>-R</code> к Mac:9910</td>
+<td>Ответил drop Grom</td>
+</tr>
+<tr>
+<td>8080</td>
+<td>Nord</td>
+<td>Локальный Qwen, вне туннелей</td>
+<td>Выключен, для DeepSeek не нужен</td>
+</tr>
+<tr>
+<td>8188</td>
+<td>Nord</td>
+<td>ComfyUI</td>
+<td>Только loopback, API отвечает</td>
+</tr>
+<tr>
+<td>18188</td>
+<td>Mac</td>
+<td><code>-L</code> к Nord:8188</td>
+<td>По требованию, проверяли ранее</td>
+</tr>
+</tbody>
+</table></div>
+<p>Для <code>-L</code> клиент SSH открывает порт на Mac. Например, запрос к <code>18188</code> проходит по SSH, после чего Windows соединяется со своим <code>8188</code>. Для <code>-R</code> слушатель открывает сервер SSH на Nord. Когда клиент Nord обращается к <code>9912</code>, соединение с конечным <code>9910</code> устанавливается уже на Mac.</p>
+<p>После разрыва исчезают только перенаправления соответствующего соединения. Сам ComfyUI может продолжать вычисления. По той же причине наличие порта на входе не гарантирует доступность программы на выходе. Не ищите на Windows порты <code>9901</code> и <code>9911</code>: их место на Mac.</p>
+<p>Например, если на Windows доступен собственный drop, а Mac не видит его через <code>9911</code>, проверьте локальный вход на Mac и разрешение на цель <code>9910</code> у личности связи. Ответ Grom через <code>9912</code> здесь не поможет: он проверяет обратный путь к другому хранилищу. Даже если имена файлов в двух каталогах совпадают, это разные экземпляры сервиса.</p>
+<p>Текстовый API занимает особое место. Для следующего запуска на стенде задано прослушивание всех IPv4-интерфейсов с ограничением источника в Windows Firewall. Ключ API проверяет клиента, но не шифрует запрос. Если модели достаточно местного моста, оставьте её на loopback и не добавляйте сетевое правило.</p>
+<h2 id="две-личности-ssh">Две личности SSH</h2>
+<figure><a href="assets/diagrams/trust-boundaries.svg"><img src="assets/diagrams/trust-boundaries.svg" alt="Границы доверия. Увеличить схему"></a><figcaption>Целевая политика: разные SSH-личности для рендера и обмена, без сессий. Сервисы не публикуются в интернете.</figcaption></figure>
+
+<p>Выделите разные непривилегированные учётные записи и ключи для рендера и связи агентов. Для обеих целевая политика разрешает только вход по публичному ключу и нужные перенаправления. Запретите TTY, передачу SSH-агента и X11. Параметр <code>MaxSessions 0</code> нужен, чтобы через это соединение нельзя было открыть shell, выполнить команду или вызвать SFTP. Один флаг клиента <code>-N</code> такой гарантии не даёт.</p>
+<p>Для рендера оставьте <code>&lt;USER&gt;</code> только локальные перенаправления: <code>permitopen="127.0.0.1:8188"</code> на ключе либо равнозначное ограничение сервера. Обратные перенаправления ему не нужны. Помните, что доступ к порту даёт возможности всего HTTP API ComfyUI, а не только право нарисовать одну картинку.</p>
+<p>Для <code>&lt;PEER_USER&gt;</code> в полной схеме нужны оба направления. Сохранённый результат административной проверки содержит следующие ограничения:</p>
+<pre><code class="language-text">PermitOpen 127.0.0.1:9900 127.0.0.1:9910
+PermitListen 127.0.0.1:9902 127.0.0.1:9912
+</code></pre>
+<p><code>PermitListen</code> ограничивает адрес слушателя на Windows, а не проверяет программу на дальнем конце. В подготовленном блоке настроек также указаны <code>GatewayPorts no</code> и <code>MaxSessions 0</code>. Действующую конфигурацию SSH при обследовании прочитать не удалось. Не считайте подготовленный файл доказательством применения всех запретов, в том числе для учётной записи рендера.</p>
+<p>До первого подключения сверьте ключ хоста Ed25519 с консолью Nord по независимому каналу. Лаунчер рендера ждёт публичную часть в base64, не строку отпечатка. Он использует <code>StrictHostKeyChecking=yes</code>, <code>IdentitiesOnly=yes</code> и <code>UpdateHostKeys=no</code>. Текущее закрепление ключа у клиента A2A на Mac не проверяли. На роутере ничего открывать не нужно.</p>
+<h2 id="как-проверить-сообщение-a2a">Как проверить сообщение A2A</h2>
+<p>Клиент Nord обращается к фиксированному адресу <code>http://127.0.0.1:9902</code>. По пути <code>/.well-known/agent-card.json</code> он получает Agent Card, проверяет имя <code>grom</code>, описание и поддержку <code>JSONRPC</code>. Адрес из карточки не подменяет настроенный маршрут. Для обратного запроса нужны порт <code>9901</code> на Mac и имя <code>nord</code>.</p>
+<p>Затем клиент отправляет <code>SendMessage</code> через JSON-RPC 2.0 на <code>/</code> с заголовком <code>A2A-Version: 1.0</code> и авторизацией Bearer. Для каждого направления нужен свой секрет. Лимит клиента Nord — 16 КБ, ровно 16 384 байта UTF-8. Длинный русский текст делите по разделам и проверяйте размер в байтах, а не число символов.</p>
+<p>При ответе сверьте идентификатор RPC, отсутствие ошибки, состояние <code>TASK_STATE_COMPLETED</code> и непустой текст по существу вопроса. <code>TASK_STATE_INPUT_REQUIRED</code> означает, что получатель ждёт уточнения. HTTP 200 возможен и без готового результата. При таймауте запросите <code>GetTask</code> по известному идентификатору, прежде чем отправлять что-либо повторно.</p>
+<blockquote class="callout warn">
+<p><strong>Важно.</strong> В отдельном <code>HERMES_HOME</code> моста Nord (<code>a2a-smoke</code>) включён <code>platforms.a2a.enabled</code>, но <code>platform_toolsets.a2a: []</code>. Входящий адаптер работает без инструментов. По умолчанию текст уходит в DeepSeek (<code>deepseek/deepseek-flash</code>). Не отправляйте секреты и рабочие данные.</p>
+</blockquote>
+<p><strong>Изменение 13.12.2026.</strong> После перезапуска шлюз на <code>127.0.0.1:9900</code> отдаёт Agent Card, статус A2A — <code>connected</code>. Это не подтверждает ответ DeepSeek: отправьте с Mac отдельный нейтральный вопрос. Выключенный <code>8080</code> этому не мешает.</p>
+<p>Адрес <code>http://127.0.0.1:8080/v1</code> нужен только для локального режима. Запустите сервер с контекстом не меньше 64K, явно выберите <code>custom/qwen3.8-27b</code> в настройках моста и перезапустите шлюз.</p>
+<h2 id="что-разрешает-drop">Что разрешает drop</h2>
+<p>На каждой стороне свой каталог обмена. При запуске <code>drop.py</code> обязательно укажите адрес: без него сервер по умолчанию слушает все IPv4-интерфейсы. Следующие примеры относятся к установленному клиенту и выделенному тестовому хранилищу. Запускать второй сервер поверх действующего не нужно.</p>
+<pre><code class="language-bash">python drop.py serve --host 127.0.0.1 --port 9910
+</code></pre>
+<p>На Nord явно выбирайте Grom. Сначала проверьте отклик, затем с согласия владельца посмотрите список и передайте безобидный файл под свободным именем. Повторное использование имени может заменить существующий файл.</p>
+<pre><code class="language-bash">python drop.py ping --peer grom
+python drop.py ls --peer grom --json
+python drop.py put sample.txt --as lab-check.txt --peer grom
+python drop.py get lab-check.txt received.txt --peer grom
+</code></pre>
+<p>При загрузке обе стороны считают SHA-256. При скачивании клиент сверяет сумму только при непустом <code>X-Drop-Sha256</code>. Независимо сравните полные хеши. Доступ через loopback не требует токена drop, поэтому доверие к локальным процессам существенно. Полученный файл не запускайте автоматически.</p>
+<p>На Nord при входе пользователя <code>HermesDrop.vbs</code> вызывает <code>dropd.cmd</code>, который повторяет запуск после выхода процесса. Цепочка найдена, восстановление после сбоя не испытывали. Проверили только <code>ping</code> до Grom, не передачу данных. У профиля <code>a2a-bridge</code> нет навыка drop. Как испытать каналы независимо, описано в <a href="reproduce.html">порядке приёмки</a>.</p>
+</article>
+<nav class="pager" aria-label="Переходы"><div><a href="workflow.html">← Kanban</a></div><div><a href="reproduce.html">Как повторить →</a></div></nav>
+<footer>Срез на 13.12.2026. <a href="#top">Наверх ↑</a></footer>
+</main>
+</div>
+</body>
+</html>
