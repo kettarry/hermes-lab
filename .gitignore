@@ -1,0 +1,11 @@
+.env
+*.env
+*.pem
+*.key
+.venv/
+__pycache__/
+*.log
+examples/*
+!examples/*.example
+!examples/README.md
+!examples/kanban_watch.py

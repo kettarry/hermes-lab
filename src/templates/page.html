@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · hermes-lab</title>
+<meta name="description" content="{{description}}">
+<link rel="stylesheet" href="assets/style.css">
+<style>.toc a::before{flex:none;white-space:nowrap}</style>
+<script defer src="assets/docs.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">К статье</a>
+<div class="layout">
+<aside>
+<div class="mast"><a class="brand" href="index.html"><span aria-hidden="true">[λ]</span> hermes-lab</a><button hidden aria-controls="menu" aria-expanded="false">Оглавление</button></div>
+<div id="menu">
+<nav class="pages" aria-label="Страницы">{{nav}}</nav>
+<div class="local"><div class="label">На странице <span id="count"></span></div>
+<nav class="toc" aria-label="На странице">{{toc}}</nav></div>
+</div>
+</aside>
+<main id="main" tabindex="-1">
+<article>
+<header><div class="eyebrow">{{eyebrow}}</div>
+<h1>{{title}}</h1><p class="lead">{{lead}}</p></header>
+{{content}}
+</article>
+<nav class="pager" aria-label="Переходы"><div>{{prev}}</div><div>{{next}}</div></nav>
+<footer>{{footer_note}} <a href="#top">Наверх ↑</a></footer>
+</main>
+</div>
+</body>
+</html>

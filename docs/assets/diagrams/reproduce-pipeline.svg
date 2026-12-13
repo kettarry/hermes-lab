@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ru" role="img" aria-labelledby="title desc" viewBox="0 0 1200 700" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14"><title id="title">Как повторить стенд</title><desc id="desc">Сначала настрой локальные модели по очереди, затем SSH, A2A и при необходимости drop. В конце проверь каждый канал отдельно.</desc><rect width="1200" height="700" fill="#151a21"/>
+<defs><marker id="m6fb3d2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#6fb3d2"/></marker></defs>
+<defs><marker id="m7fc8a9" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#7fc8a9"/></marker></defs>
+<defs><marker id="me0a45c" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#e0a45c"/></marker></defs>
+<path d="M368 192 L430 192" stroke="#e0a45c" stroke-width="2" marker-end="url(#me0a45c)"/>
+<path d="M768 192 L830 192" stroke="#e0a45c" stroke-width="2" marker-end="url(#me0a45c)"/>
+<path d="M1000 252 L1000 306" stroke="#e0a45c" stroke-width="2" marker-end="url(#me0a45c)"/>
+<path d="M832 368 L770 368" stroke="#e0a45c" stroke-width="2" marker-end="url(#me0a45c)"/>
+<path d="M432 368 L370 368" stroke="#e0a45c" stroke-width="2" marker-end="url(#me0a45c)"/>
+<path d="M200 428 L200 482" stroke="#e0a45c" stroke-width="2" marker-end="url(#me0a45c)"/>
+<path d="M368 544 L430 544" stroke="#e0a45c" stroke-width="2" marker-end="url(#me0a45c)"/>
+<path d="M768 544 L830 544" stroke="#e0a45c" stroke-width="2" marker-end="url(#me0a45c)"/>
+<rect x="32" y="132" width="336" height="120" rx="8" fill="#0e1116" stroke="#a5afbe" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="432" y="132" width="336" height="120" rx="8" fill="#0e1116" stroke="#a5afbe" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="832" y="132" width="336" height="120" rx="8" fill="#0e1116" stroke="#a5afbe" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="832" y="308" width="336" height="120" rx="8" fill="#0e1116" stroke="#7fc8a9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="432" y="308" width="336" height="120" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="32" y="308" width="336" height="120" rx="8" fill="#0e1116" stroke="#e0a45c" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="32" y="484" width="336" height="120" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="432" y="484" width="336" height="120" rx="8" fill="#0e1116" stroke="#7fc8a9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="832" y="484" width="336" height="120" rx="8" fill="#0e1116" stroke="#e0a45c" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="32" y="40" fill="#e0a45c" font-weight="700" text-anchor="start">05    /    КАК ПОВТОРИТЬ СТЕНД</text>
+<text x="1168" y="40" fill="#a5afbe" font-weight="400" text-anchor="end">hermes-lab    /    13.12.2026</text>
+<text x="32" y="90" fill="#e0a45c" font-weight="700" text-anchor="start">BLUEPRINT    /    Часть артефактов приватная. Установки в один клик нет.</text>
+<text x="52" y="172.0" fill="#a5afbe" font-weight="700" text-anchor="start">01   /   Windows x64</text>
+<text x="52" y="197.0" fill="#e6eaf0" font-weight="400" text-anchor="start">Проверь место на диске</text>
+<text x="52" y="222.0" fill="#e6eaf0" font-weight="400" text-anchor="start">и права пользователя.</text>
+<text x="452" y="172.0" fill="#a5afbe" font-weight="700" text-anchor="start">02   /   Драйвер и llama.cpp</text>
+<text x="452" y="197.0" fill="#e6eaf0" font-weight="400" text-anchor="start">Проверь nvidia-smi</text>
+<text x="452" y="222.0" fill="#e6eaf0" font-weight="400" text-anchor="start">и наличие CUDA0.</text>
+<text x="852" y="172.0" fill="#a5afbe" font-weight="700" text-anchor="start">03   /   Веса на Nord</text>
+<text x="852" y="197.0" fill="#e6eaf0" font-weight="400" text-anchor="start">Сверь лицензии, размеры</text>
+<text x="852" y="222.0" fill="#e6eaf0" font-weight="400" text-anchor="start">и SHA-256 до запуска.</text>
+<text x="852" y="348.0" fill="#7fc8a9" font-weight="700" text-anchor="start">04   /   ComfyUI · :8188</text>
+<text x="852" y="373.0" fill="#e6eaf0" font-weight="400" text-anchor="start">Проверь /system_stats, очередь</text>
+<text x="852" y="398.0" fill="#e6eaf0" font-weight="400" text-anchor="start">и реальный PNG.</text>
+<text x="452" y="348.0" fill="#6fb3d2" font-weight="700" text-anchor="start">05   /   Текст · :8080</text>
+<text x="452" y="373.0" fill="#e6eaf0" font-weight="400" text-anchor="start">Освободи GPU. Проверь /health → 200,</text>
+<text x="452" y="398.0" fill="#e6eaf0" font-weight="400" text-anchor="start">/v1/models без ключа → 401 и чат.</text>
+<text x="52" y="348.0" fill="#e0a45c" font-weight="700" text-anchor="start">06   /   SSH и ключи</text>
+<text x="52" y="373.0" fill="#e6eaf0" font-weight="400" text-anchor="start">Сверь ключ хоста. Раздели</text>
+<text x="52" y="398.0" fill="#e6eaf0" font-weight="400" text-anchor="start">права render и peer.</text>
+<text x="52" y="524.0" fill="#6fb3d2" font-weight="700" text-anchor="start">07   /   A2A bridge</text>
+<text x="52" y="549.0" fill="#e6eaf0" font-weight="400" text-anchor="start">Отдельный home, без инструментов.</text>
+<text x="52" y="574.0" fill="#e6eaf0" font-weight="400" text-anchor="start">Проверь карточки и авторизацию.</text>
+<text x="452" y="524.0" fill="#7fc8a9" font-weight="700" text-anchor="start">08   /   drop · по необходимости</text>
+<text x="452" y="549.0" fill="#e6eaf0" font-weight="400" text-anchor="start">Передай тестовый файл.</text>
+<text x="452" y="574.0" fill="#e6eaf0" font-weight="400" text-anchor="start">Сверь полный SHA-256.</text>
+<text x="852" y="524.0" fill="#e0a45c" font-weight="700" text-anchor="start">09   /   Приёмка</text>
+<text x="852" y="549.0" fill="#e6eaf0" font-weight="400" text-anchor="start">Проверь A2A в обе стороны, PNG</text>
+<text x="852" y="574.0" fill="#e6eaf0" font-weight="400" text-anchor="start">и хеш файла, если включён drop.</text>
+<text x="32" y="666" fill="#e0a45c" font-weight="700" text-anchor="start">Стрелки · порядок настройки</text>
+<text x="600" y="666" fill="#a5afbe" font-weight="700" text-anchor="start">Исходный bootstrap покрывает только группу image.</text>
+</svg>

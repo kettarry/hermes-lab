@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ru" role="img" aria-labelledby="title desc" viewBox="0 0 1200 700" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14"><title id="title">Текст и файлы</title><desc id="desc">Nord получил ответ Grom. В обратную сторону мост Nord 127.0.0.1:9900 по умолчанию отправляет текст в облако DeepSeek (deepseek-flash). Порт 8080 нужен только для локального Qwen, который сейчас выключен. Для файлов нужен отдельный drop.</desc><rect width="1200" height="700" fill="#151a21"/>
+<defs><marker id="m6fb3d2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#6fb3d2"/></marker></defs>
+<defs><marker id="m7fc8a9" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#7fc8a9"/></marker></defs>
+<defs><marker id="me0a45c" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#e0a45c"/></marker></defs>
+<rect x="32" y="301" width="236" height="64" rx="8" fill="#0e1116" stroke="#d98c8c" stroke-width="1.5" stroke-dasharray="7 5"/>
+<path d="M268 147 L330 147" stroke="#6fb3d2" stroke-width="2" marker-end="url(#m6fb3d2)"/>
+<path d="M568 147 L930 147" stroke="#6fb3d2" stroke-width="2" marker-end="url(#m6fb3d2)"/>
+<path d="M332 247 L270 247" stroke="#6fb3d2" stroke-width="2" marker-end="url(#m6fb3d2)"/>
+<path d="M932 247 L570 247" stroke="#6fb3d2" stroke-width="2" marker-end="url(#m6fb3d2)"/>
+<path d="M268 460 L330 460" stroke="#7fc8a9" stroke-width="2" marker-end="url(#m7fc8a9)"/>
+<path d="M568 460 L930 460" stroke="#7fc8a9" stroke-width="2" marker-end="url(#m7fc8a9)"/>
+<path d="M632 558 L270 558" stroke="#7fc8a9" stroke-width="2" marker-end="url(#m7fc8a9)"/>
+<path d="M932 558 L870 558" stroke="#7fc8a9" stroke-width="2" marker-end="url(#m7fc8a9)"/>
+<path d="M300 247 V333 H270" fill="none" stroke="#d98c8c" stroke-width="2" stroke-dasharray="7 5"/><path d="M268 333 l12 -6 v12 Z" fill="#d98c8c"/>
+<rect x="32" y="115" width="236" height="64" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="332" y="115" width="236" height="64" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="932" y="115" width="236" height="64" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="32" y="215" width="236" height="64" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="332" y="215" width="236" height="64" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="932" y="215" width="236" height="64" rx="8" fill="#0e1116" stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="32" y="428" width="236" height="64" rx="8" fill="#0e1116" stroke="#7fc8a9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="332" y="428" width="236" height="64" rx="8" fill="#0e1116" stroke="#7fc8a9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="932" y="428" width="236" height="64" rx="8" fill="#0e1116" stroke="#7fc8a9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="32" y="526" width="236" height="64" rx="8" fill="#0e1116" stroke="#7fc8a9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="632" y="526" width="236" height="64" rx="8" fill="#0e1116" stroke="#7fc8a9" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="932" y="526" width="236" height="64" rx="8" fill="#0e1116" stroke="#7fc8a9" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="32" y="40" fill="#e0a45c" font-weight="700" text-anchor="start">03    /    ТЕКСТ И ФАЙЛЫ</text>
+<text x="1168" y="40" fill="#a5afbe" font-weight="400" text-anchor="end">hermes-lab    /    13.12.2026</text>
+<text x="32" y="90" fill="#6fb3d2" font-weight="700" text-anchor="start">A2A    /    Только текст · peer.py ≤ 16 КБ (16 384 байта UTF-8)</text>
+<text x="32" y="404" fill="#7fc8a9" font-weight="700" text-anchor="start">DROP    /    Файлы не идут через A2A · put / get</text>
+<text x="52" y="152.0" fill="#6fb3d2" font-weight="700" text-anchor="start">Nord · peer.py</text>
+<text x="352" y="152.0" fill="#6fb3d2" font-weight="700" text-anchor="start">127.0.0.1:9902</text>
+<text x="750" y="133" fill="#6fb3d2" font-weight="700" text-anchor="middle">SSH -R</text>
+<text x="952" y="152.0" fill="#6fb3d2" font-weight="700" text-anchor="start">Grom · A2A :9902</text>
+<text x="52" y="239.5" fill="#6fb3d2" font-weight="700" text-anchor="start">DeepSeek — default</text>
+<text x="52" y="264.5" fill="#e6eaf0" font-weight="400" text-anchor="start">deepseek-flash · облако</text>
+<text x="352" y="239.5" fill="#6fb3d2" font-weight="700" text-anchor="start">Nord · bridge</text>
+<text x="352" y="264.5" fill="#e6eaf0" font-weight="400" text-anchor="start">127.0.0.1:9900</text>
+<text x="750" y="233" fill="#6fb3d2" font-weight="700" text-anchor="middle">SSH -L</text>
+<text x="952" y="252.0" fill="#6fb3d2" font-weight="700" text-anchor="start">Grom · :9901</text>
+<text x="52" y="465.0" fill="#7fc8a9" font-weight="700" text-anchor="start">Nord · drop</text>
+<text x="352" y="465.0" fill="#7fc8a9" font-weight="700" text-anchor="start">127.0.0.1:9912</text>
+<text x="750" y="446" fill="#7fc8a9" font-weight="700" text-anchor="middle">SSH -R</text>
+<text x="952" y="465.0" fill="#7fc8a9" font-weight="700" text-anchor="start">Grom · drop :9910</text>
+<text x="52" y="563.0" fill="#7fc8a9" font-weight="700" text-anchor="start">Nord · drop :9910</text>
+<text x="450" y="544" fill="#7fc8a9" font-weight="700" text-anchor="middle">SSH -L</text>
+<text x="652" y="563.0" fill="#7fc8a9" font-weight="700" text-anchor="start">:9911 на Mac</text>
+<text x="952" y="563.0" fill="#7fc8a9" font-weight="700" text-anchor="start">Grom · drop</text>
+<text x="52" y="326" fill="#d98c8c" font-weight="700" text-anchor="start">Qwen — по необходимости</text>
+<text x="52" y="351" fill="#e6eaf0" font-weight="400" text-anchor="start">Nord · :8080 выключен</text>
+<text x="352" y="313" fill="#e6eaf0" font-weight="400" text-anchor="start">Ключ DeepSeek хранится в .env моста.</text>
+<text x="352" y="337" fill="#6fb3d2" font-weight="700" text-anchor="start">DeepSeek не зависит от порта 8080. Он нужен только для локального Qwen.</text>
+<text x="352" y="361" fill="#e0a45c" font-weight="700" text-anchor="start">Ответ пира — данные, не разрешение на действие.</text>
+<text x="32" y="622" fill="#e6eaf0" font-weight="400" text-anchor="start">Сравни полный SHA-256 на обеих машинах. Если у get нет хеша в заголовке, проверь файл вручную.</text>
+<text x="32" y="666" fill="#6fb3d2" font-weight="700" text-anchor="start">A2A · направление запроса</text>
+<text x="410" y="666" fill="#7fc8a9" font-weight="700" text-anchor="start">drop · обращение к хранилищу</text>
+<text x="788" y="666" fill="#d98c8c" font-weight="700" text-anchor="start">Розовый · модель выключена</text>
+</svg>

@@ -1,0 +1,15 @@
+# Read-only snapshot. No raw command lines, addresses outside loopback or PIDs in output.
+$ErrorActionPreference = 'Stop'
+$ports = 9900,9901,9902,9910,9911,9912,8080,8188
+$rows = Get-NetTCPConnection -State Listen | Where-Object { $_.LocalPort -in $ports }
+$owners = Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -in $rows.OwningProcess }
+foreach ($r in ($rows | Sort-Object LocalPort)) {
+    $p = $owners | Where-Object { $_.ProcessId -eq $r.OwningProcess }
+    $kind = switch -Regex ([string]$p.CommandLine) {
+        'gateway"?\s+"?run' { 'gateway run'; break }
+        'drop\.py"?\s+serve\s+--host 127\.0\.0\.1 --port 9910' { 'drop serve'; break }
+        'ComfyUI' { 'ComfyUI'; break }
+        default { 'unconfirmed' }
+    }
+    [pscustomobject]@{Port=$r.LocalPort; Loopback=[Net.IPAddress]::IsLoopback([Net.IPAddress]$r.LocalAddress); Image=$p.Name; Role=$kind}
+}

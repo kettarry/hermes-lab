@@ -1,0 +1,5 @@
+local_images:
+  base_path: '<LAB_ROOT>/Models/Image'
+  diffusion_models: diffusion_models
+  text_encoders: text_encoders
+  vae: vae
