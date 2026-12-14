@@ -73,7 +73,7 @@ def render(template, pages, index):
                  lead=lead, eyebrow=f'{index+1:02} / {len(pages):02} · {escape(page["nav"])}',
                  content=html, nav='\n'.join(link(i) for i in range(len(pages))),
                  toc='\n'.join(f'<a href="#{t["id"]}">{t["name"]}</a>' for t in getattr(md, 'toc_tokens')),
-                 prev=link(index-1, '← '), next=link(index+1, after=' →'), footer_note='Срез на 13.12.2026.')
+                 prev=link(index-1, '← '), next=link(index+1, after=' →'), footer_note='')
     return re.sub(r'\{\{(\w+)\}\}', lambda m: slots[m[1]], template)
 
 

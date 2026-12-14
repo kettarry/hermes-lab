@@ -6,6 +6,7 @@ ci:
 ifdef GITHUB_ACTIONS
 	python -m pip install -r requirements.txt
 endif
+	python -m unittest discover -s examples
 	python src/build.py
 	python src/check.py
 	git diff --exit-code -- docs/
