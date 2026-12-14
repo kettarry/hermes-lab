@@ -1,7 +1,6 @@
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-import secrets
 import subprocess
 import sys
 import tempfile
@@ -73,10 +72,10 @@ class Peer(BaseHTTPRequestHandler):
 
 class Smoke(unittest.TestCase):
     def invoke(self, case):
-        secret = secrets.token_hex(16)
+        fixture_value = 'A2A-UNIT-TEST-ONLY-NOT-A-SECRET'
         with tempfile.TemporaryDirectory() as folder, Fixture(('127.0.0.1', 0), Peer) as peer:
             path = Path(folder) / 'input'
-            path.write_text(secret + ('\nextra' if case == 'lines' else '\n'), encoding='ascii')
+            path.write_text(fixture_value + ('\nextra' if case == 'lines' else '\n'), encoding='ascii')
             peer.case, peer.calls = case, []
             thread = threading.Thread(target=peer.serve_forever, args=(0.01,))
             thread.start()
@@ -87,11 +86,11 @@ class Smoke(unittest.TestCase):
             finally:
                 peer.shutdown()
                 thread.join()
-        self.assertNotIn(secret, run.stdout + run.stderr)
+        self.assertNotIn(fixture_value, run.stdout + run.stderr)
         for i, (url, headers, body) in enumerate(peer.calls):
             self.assertEqual(url, '/' if i else '/.well-known/agent-card.json')
-            self.assertNotIn(secret, json.dumps(body))
-            self.assertEqual(headers.get('Authorization'), f'Bearer {secret}' if i >= 2 else None)
+            self.assertNotIn(fixture_value, json.dumps(body))
+            self.assertEqual(headers.get('Authorization'), f'Bearer {fixture_value}' if i >= 2 else None)
             if i:
                 self.assertEqual(headers['A2A-Version'], '1.0')
                 self.assertEqual(headers['Content-Type'], 'application/json')
