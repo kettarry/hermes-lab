@@ -10,7 +10,10 @@ parser.add_argument('--seed', type=int, default=131071)
 parser.add_argument('--width', type=int, default=1024)
 parser.add_argument('--height', type=int, default=1024)
 parser.add_argument('--submit', action='store_true')
+parser.add_argument('--port', type=int, default=8188, help='loopback port (default: 8188)')
 args = parser.parse_args()
+if not 1 <= args.port <= 65535:
+    parser.error('--port must be in 1..65535')
 graph = Path(__file__).with_name('klein-api.json')
 if not graph.exists():
     graph = graph.with_suffix('.json.example')
@@ -22,13 +25,20 @@ for node in ('8', '9'):
     nodes[node]['inputs'].update(width=args.width, height=args.height)
 payload = json.dumps(data)
 if args.submit:
-    client = HTTPConnection('127.0.0.1', 8188, timeout=30)
+    client = HTTPConnection('127.0.0.1', args.port, timeout=30)
     try:
         client.request('POST', '/prompt', payload, {'Content-Type': 'application/json'})
         response = client.getresponse()
-        print(response.read().decode())
         if response.status != 200:
             raise SystemExit(1)
+        try:
+            result = json.loads(response.read())
+        except ValueError:
+            raise SystemExit(1) from None
+        prompt_id = result.get('prompt_id') if isinstance(result, dict) else None
+        if not isinstance(prompt_id, str) or not prompt_id.strip():
+            raise SystemExit(1)
+        print(json.dumps({'prompt_id': prompt_id}))
     finally:
         client.close()
 else:
