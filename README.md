@@ -1,28 +1,39 @@
-# Домашняя AI-лаборатория и два Hermes
+# Hermes Lab
 
-**[Открыть руководство](https://kettarry.github.io/hermes-lab/)** · [Как повторить](https://kettarry.github.io/hermes-lab/reproduce.html) · [Диагностика](https://kettarry.github.io/hermes-lab/troubleshooting.html)
+![Hermes Lab](docs/media/banner.svg)
 
-MacBook отправляет граф на Windows с RTX 4080 и получает PNG без копирования весов.
-Для переписки двух Hermes (Nord и Grom) есть отдельный канал A2A. Его можно настроить без GPU, а рендер — без Hermes.
+**English** · [Русский](README.ru.md) | [Guide (RU)](https://kettarry.github.io/hermes-lab/) · [Setup (RU)](https://kettarry.github.io/hermes-lab/reproduce.html) · [Troubleshooting (RU)](https://kettarry.github.io/hermes-lab/troubleshooting.html)
 
-[![Топология лаборатории](docs/assets/diagrams/topology.svg)](https://kettarry.github.io/hermes-lab/)
+Send a ComfyUI workflow from a MacBook to a Windows PC with an RTX 4080. The Mac gets a PNG back. The model weights stay on the PC.
 
-## Проверка стенда
+Nord and Grom, two Hermes agents, can also exchange messages over a separate A2A channel. Rendering does not require Hermes. Messaging does not require a GPU.
 
-С Mac получили два PNG 1024×1024. Nord получил ответ Grom и передал файл в его хранилище с проверкой SHA-256. Входящий мост Nord ответил через DeepSeek в локальном тесте на Windows; запуск моста при входе пользователя проверили отдельно.
-[Направления, замеры и границы проверок](https://kettarry.github.io/hermes-lab/index.html#что-удалось-проверить).
+[![The Mac and Windows host, with separate paths for rendering and agent messages](docs/assets/diagrams/topology.svg)](https://kettarry.github.io/hermes-lab/)
 
-## Быстрый старт
+## Choose a first test
 
-Откройте руководство на Pages или скачайте репозиторий и откройте [обзор](docs/index.html) из локальной копии. Выберите [лабораторию](docs/lab.html) или [двух агентов](docs/hermes.html), сверьте [права SSH](docs/link.html) и пройдите [свой маршрут](docs/reproduce.html). Если тест не прошёл, откройте [диагностику](docs/troubleshooting.html).
+| Goal | Start here | Expected result |
+| --- | --- | --- |
+| Render on the PC | [GPU lab](docs/lab.html) | A PNG on the Mac |
+| Connect two agents | [Hermes pair](docs/hermes.html) | A reply from the other agent |
 
-В репозитории: [исходник обзора](src/content/index.md) и остальные страницы в `src/content/`, [примеры](examples/README.md), [архитектурные решения](docs/decisions.html) и [работа команды в Kanban](docs/workflow.html).
+Review [SSH permissions](docs/link.html) before you start. Follow the [setup guide](docs/reproduce.html) for your test. For offline use, download the repository and open `docs/index.html`. The detailed guides and diagrams are in Russian.
 
-## Сборка
+## What we verified
 
-Python 3.11+ и GNU Make: `python -m pip install -r requirements.txt`, затем `make ci`.
-Для пересборки HTML достаточно `python src/build.py`. Стили, JS и SVG — в `docs/assets/`.
+Two requests from the Mac produced two 1024 × 1024 PNGs. Nord received a reply from Grom and transferred a file to Grom’s storage with a SHA-256 check. In a separate local Windows test, Nord’s inbound bridge replied through DeepSeek. We also verified bridge startup at sign-in. [Test results and limits](https://kettarry.github.io/hermes-lab/index.html#что-удалось-проверить)
 
-## Статус и лицензия
+## Build the guide
 
-Это руководство, не установщик. Не добавляйте в Git `.env`, ключи, рабочие профили, веса и журналы. Условия для материалов — в [LICENSE](LICENSE), для моделей и программ — у их поставщиков.
+Use Python 3.11 or later and GNU Make.
+
+```sh
+python -m pip install -r requirements.txt
+make ci
+```
+
+To rebuild only the HTML, run `python src/build.py`. Edit the [overview](src/content/index.md) and other pages in `src/content/`. Styles, JavaScript and SVG diagrams live in `docs/assets/`.
+
+This repository contains a guide, not an installer. Keep `.env` files, keys, live profiles, model weights and logs out of Git. The [license](LICENSE) covers the guide. Models and software have their own terms.
+
+[Examples](examples/README.md) · [Design decisions](docs/decisions.html) · [Kanban workflow](docs/workflow.html)
