@@ -2,6 +2,9 @@
 
 ![Hermes Lab](docs/media/banner.svg)
 
+[![CI](https://img.shields.io/github/actions/workflow/status/kettarry/hermes-lab/ci.yml?branch=main&label=CI&style=flat)](https://github.com/kettarry/hermes-lab/actions/workflows/ci.yml?query=branch%3Amain)
+[![License](https://img.shields.io/github/license/kettarry/hermes-lab?style=flat)](LICENSE)
+
 **English** · [Русский](README.ru.md) | [Guide (RU)](https://kettarry.github.io/hermes-lab/) · [Setup (RU)](https://kettarry.github.io/hermes-lab/reproduce.html) · [Troubleshooting (RU)](https://kettarry.github.io/hermes-lab/troubleshooting.html)
 
 Send a ComfyUI workflow from a MacBook to a Windows PC with an RTX 4080. The Mac gets a PNG back. The model weights stay on the PC.

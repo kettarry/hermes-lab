@@ -2,6 +2,9 @@
 
 ![Домашняя AI-лаборатория и два Hermes](docs/media/banner.svg)
 
+[![CI](https://img.shields.io/github/actions/workflow/status/kettarry/hermes-lab/ci.yml?branch=main&label=CI&style=flat)](https://github.com/kettarry/hermes-lab/actions/workflows/ci.yml?query=branch%3Amain)
+[![License](https://img.shields.io/github/license/kettarry/hermes-lab?style=flat)](LICENSE)
+
 [English](README.md) · **Русский** | **[Открыть руководство](https://kettarry.github.io/hermes-lab/)** · [Как повторить](https://kettarry.github.io/hermes-lab/reproduce.html) · [Диагностика](https://kettarry.github.io/hermes-lab/troubleshooting.html)
 
 Отправьте с MacBook граф ComfyUI на ПК с Windows и RTX 4080. На Mac вернётся PNG, а веса модели останутся на ПК.
