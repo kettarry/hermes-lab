@@ -13,9 +13,24 @@ jobs:
     name: CI gate
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      docs_only: ${{ steps.scope.outputs.docs_only }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/shared-ci
+      - id: scope
+        uses: ./.github/actions/shared-ci
+      - name: Check published pages and rebuild when embedded diagrams change
+        if: steps.scope.outputs.docs_only == 'true'
+        env:
+          BASE_SHA: ${{ github.event_name == 'push' && github.event.before || github.event.pull_request.base.sha }}
+        run: |
+          # Diagram titles and descriptions are embedded in generated HTML.
+          if git diff --quiet --no-renames "$BASE_SHA" "$GITHUB_SHA" -- docs/assets/diagrams; then
+            python -m pip install -r requirements.txt
+            python src/check.py
+          else
+            make ci
+          fi
