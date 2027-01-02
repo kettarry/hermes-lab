@@ -31,6 +31,7 @@ class Document(HTMLParser):
         self.pages = []
         self.nav = None
         self.images = []
+        self.icons = []
         text = path.read_text(encoding='utf8')
         if path.suffix == '.md':
             text = markdown.markdown(text)
@@ -52,6 +53,8 @@ class Document(HTMLParser):
             self.headings.append((tag, a.get('id')))
         if tag == 'a' and a.get('class') == 'entry':
             self.entries.append(a['href'])
+        if tag == 'link' and 'icon' in a.get('rel', '').lower().split():
+            self.icons.append(a.get('href'))
         if tag == 'img':
             self.images.append(Path(a['src']).stem)
         if tag == 'a' and self.nav == 'pages':
@@ -77,6 +80,7 @@ def check():
     images = []
     for path, doc in docs.items():
         require(sum(t == 'h1' for t, _ in doc.headings) == 1, f'{path}: h1')
+        require(doc.icons == ['assets/favicon.svg'], f'{path}: expected one local favicon')
         if path.name not in archive:
             continue
         require(doc.pages == archive, f'{path}: navigation')
@@ -93,6 +97,7 @@ def check():
                     f'{doc.path}: missing article or return link')
     files = list((DOCS / 'assets/diagrams').glob('*.svg'))
     require(set(images) == DIAGRAMS == {p.stem for p in files}, 'diagram set')
+    files.append(DOCS / 'assets/favicon.svg')
     for path in files:
         require(ET.parse(path).getroot().tag == '{http://www.w3.org/2000/svg}svg', str(path))
     count = 0
