@@ -13,9 +13,9 @@
 <a class="skip" href="#main">К статье</a>
 <div class="layout">
 <aside>
-<div class="mast"><a class="brand" href="index.html"><span aria-hidden="true">[λ]</span> hermes-lab</a><button hidden aria-controls="menu" aria-expanded="false">Оглавление</button></div>
+<div class="mast"><a class="brand" href="archive.html"><span aria-hidden="true">[λ]</span> hermes-lab</a><button hidden aria-controls="menu" aria-expanded="false">Оглавление</button></div>
 <div id="menu">
-<nav class="pages" aria-label="Страницы"><a href="index.html">Обзор</a>
+<nav class="pages" aria-label="Страницы"><a href="archive.html">Обзор</a>
 <a href="lab.html" aria-current="page">Лаборатория</a>
 <a href="hermes.html">Два Hermes</a>
 <a href="workflow.html">Kanban</a>
@@ -32,6 +32,7 @@
 </div>
 </aside>
 <main id="main" tabindex="-1">
+<p class="callout warn"><strong>Архив · декабрь 2026.</strong> Здесь описана прежняя конфигурация. Сейчас мы не запускаем ComfyUI при входе в Windows и не заводим карточку Kanban для каждой задачи. <a href="index.ru.html">Перейти в журнал →</a></p>
 <article>
 <header><div class="eyebrow">02 / 08 · Лаборатория</div>
 <h1>Лаборатория: одна GPU, два режима</h1><p class="lead">На Nord приходится выбирать, что важнее прямо сейчас: ответ локальной модели или картинка. Тексту нужно около 13 ГБ видеопамяти, рендеру — от 12 ГБ. На одной карте с 16 ГБ оба рабочих набора не помещаются. При этом открытый интерфейс ComfyUI вполне может соседствовать со свободной памятью: сервер умеет ждать задания без загруженных весов.</p></header>
@@ -86,14 +87,15 @@ curl.exe --noproxy '*' http://127.0.0.1:8188/queue
 python examples/generate.py.example &quot;A blue cup&quot; --seed 131071 --submit
 </code></pre>
 <p>Только <code>--submit</code> отправляет <code>POST /prompt</code>. На Mac через <a href="reproduce.html#рендер-klein">туннель рендера</a> добавьте <code>--port 18188</code>. Сохраните <code>prompt_id</code> из ответа, дождитесь успеха в <code>/history/&lt;prompt_id&gt;</code> и откройте PNG из <code>Output</code> на Windows или через <code>/view</code> на Mac. Сверьте разрешение, модель и seed. Пример не следит за очередью и не проверяет PNG. При таймауте сначала проверьте историю, иначе можно запустить одну работу дважды.</p>
-<p><strong>Замер 13.12.2026.</strong> Сервер записал 7,05 с на выполнение графа. Пик выборки по всей карте составил 14 841 МиБ, включая другие процессы. В <a href="index.html#что-удалось-проверить">прогонах с Mac</a> измеряли время от отправки до результата, а не только выполнение графа. Состояние кеша неизвестно.</p>
+<p><strong>Замер 13.12.2026.</strong> Сервер записал 7,05 с на выполнение графа. Пик выборки по всей карте составил 14 841 МиБ, включая другие процессы. В <a href="archive.html#что-удалось-проверить">прогонах с Mac</a> измеряли время от отправки до результата, а не только выполнение графа. Состояние кеша неизвестно.</p>
 <h2 id="речь-без-видеокарты">Речь без видеокарты</h2>
 <p>Для записи используйте отдельный каталог <code>Speech</code>. FFmpeg приводит звук к монофоническому PCM 16 бит с частотой 16 кГц. Подходящий WAV можно передать сразу. Whisper.cpp с моделью <code>large-v3-turbo-q5_0</code> работает на CPU в шесть потоков. Менять режим карты не требуется.</p>
+<p>На стенде мы использовали свой скрипт <code>transcribe.py</code>. В репозиторий он не входит. Так мы запускали расшифровку:</p>
 <pre><code class="language-powershell">python transcribe.py --input sample.mp3 --out result-ru --language ru
 </code></pre>
 <p>Замер ранее, 13.12.2026: из записи длиной 7,08 с получили TXT и SRT за 9,9 с. Для собственной проверки прослушайте фрагмент и сопоставьте слова с таймкодами. Скорость не говорит о точности. Лаборатория не предусматривает обучение, вторую GPU, автоматическое масштабирование или гарантированный переход на облачную модель.</p>
 </article>
-<nav class="pager" aria-label="Переходы"><div><a href="index.html">← Обзор</a></div><div><a href="hermes.html">Два Hermes →</a></div></nav>
+<nav class="pager" aria-label="Переходы"><div><a href="archive.html">← Обзор</a></div><div><a href="hermes.html">Два Hermes →</a></div></nav>
 <footer> <a href="#top">Наверх ↑</a></footer>
 </main>
 </div>

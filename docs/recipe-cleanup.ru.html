@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Как перед удалением папки найти файлы, которые игнорирует Git · Hermes Lab</title>
+<meta name="description" content="Обычный git status не показывает игнорируемые файлы. Среди них может оказаться единственная копия твоего результата. Открой терминал в той копии проекта, которую собираешься убрать">
+<link rel="alternate" hreflang="en" href="recipe-cleanup.html">
+<link rel="alternate" hreflang="ru" href="recipe-cleanup.ru.html">
+<script src="assets/preferences.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+</head>
+<body class="edition-page" id="top">
+<div class="site" id="toc">
+<a class="skip" href="#main">К содержанию</a>
+<header class="mast wrap">
+<a class="wordmark" href="index.ru.html"><span aria-hidden="true">[λ]</span> Hermes Lab</a>
+<nav aria-label="Главное">
+<a href="index.ru.html#catalog">Все рецепты</a>
+<a href="sources.ru.html">Источники</a>
+<a class="git" href="https://github.com/kettarry/hermes-lab" rel="noreferrer" target="_blank">GitHub ↗</a>
+</nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Язык">
+<a lang="en" aria-label="English" data-lang="en" href="recipe-cleanup.html">EN</a>
+<a lang="ru" aria-label="Русский" data-lang="ru" href="recipe-cleanup.ru.html" aria-current="page">RU</a>
+</div>
+<button id="theme" type="button" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"></path></g><path class="moon" d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><span></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="reading wrap">
+<article class="paper" id="recipe-cleanup">
+<div class="around"><div class="col">
+<nav class="crumb"><a href="index.ru.html#catalog">← К рецептам</a><span>Проверка результата   /   13</span></nav>
+<h1>Как перед удалением папки найти файлы, которые игнорирует Git</h1>
+<p class="stamp">Текст проверен <time datetime="2027-01-02">2027-01-02</time> · Hermes Agent 1.1.3</p>
+<p>Обычный <code>git status</code> не показывает игнорируемые файлы. Среди них может оказаться единственная копия твоего результата.</p>
+<p>Открой терминал в той копии проекта, которую собираешься убрать. Вывод оставь у себя: даже в названиях файлов бывают личные данные.</p>
+<pre><code>git --no-optional-locks status --short --untracked-files=normal
+git --no-optional-locks status --short --ignored --untracked-files=normal
+git worktree list --porcelain
+</code></pre>
+<p>У нас первая команда ничего не вывела. Вторая с флагом <code>--ignored</code> показала <strong>10 строк с <code>!!</code></strong>. Это не обязательно десять файлов: за одной строкой может скрываться целая папка. Третья команда перечисляет рабочие каталоги Git. Сверь путь, чтобы не перепутать основную папку с временной копией ветки. Если видишь <code>!!</code> рядом с папкой, проверь её содержимое отдельно.</p>
+<p class="say"><b>ЗАДАНИЕ ВМЕСТО «ПРИБЕРИСЬ»</b> Только осмотр. Покажи, что относится к текущей задаче, что можно собрать заново и где лежит сохранённый результат. Не трогай сборки, локальные настройки и файлы неизвестного происхождения. Ничего не удаляй и не переноси.</p>
+<p>Даже если первые две команды ничего не вывели, проверь, не работает ли в этой папке какой-нибудь процесс и есть ли у тебя другая копия результата. Если папка занята или другой копии нет, не удаляй её. Сомневаешься — тоже не удаляй.</p>
+<nav class="tail">
+<a class="related" href="recipe-winpath.ru.html">По теме: Git Bash открывает папку, а Python не находит её по тому же пути →</a>
+<a href="index.ru.html#catalog">← К рецептам</a>
+<a href="sources.ru.html">Источники →</a>
+</nav>
+</div></div>
+</article>
+</div>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<div class="home wrap">
+<div class="legacy">{{legacy}}</div>
+<p class="edition">{{intro}}</p>
+<div class="cover">
+<div class="lead">
+<span class="micro">{{start}}</span>
+<h1><a href="{{featured}}">{{headline}}</a></h1>
+<p>{{lead}}</p>
+<div class="actions"><a class="primary" href="{{featured}}">{{action}} <span aria-hidden="true">→</span></a></div>
+</div>
+<aside class="picks" aria-labelledby="also">
+<h2 id="also" class="micro">{{more}}</h2>
+{{picks}}
+</aside>
+</div>
+<div class="work" id="catalog" tabindex="-1">
+<div class="index">
+<div class="contents"><h2>{{all}}</h2><span class="count" id="matches" role="status">{{count}}</span></div>
+<div class="search" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"></circle><path d="M15 15L22 22"></path></svg>
+<label for="query" class="sr">{{search}}</label>
+<input type="search" aria-describedby="matches" placeholder="{{hint}}" id="query" autocomplete="off" spellcheck="false">
+<button type="button" class="clear" hidden>{{clear}}</button>
+</div>
+<div class="noitems" hidden>{{none}} <button type="button" class="restore">{{restore}}</button></div>
+<div class="journal">
+{{rows}}
+</div>
+</div>
+</div>
+<footer><a href="{{later}}">{{about}}</a><a href="{{sources}}">{{setup}}</a><a href="archive.html">{{archive}}</a></footer>
+</div>

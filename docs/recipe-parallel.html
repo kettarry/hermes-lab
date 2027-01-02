@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>When two Hermes commands actually overlapped · Hermes Lab</title>
+<meta name="description" content="We asked Hermes to run two independent commands in one batch. In the foreground, they ran one after the other. In the background, the processes overlapped only in the trial with an">
+<link rel="alternate" hreflang="en" href="recipe-parallel.html">
+<link rel="alternate" hreflang="ru" href="recipe-parallel.ru.html">
+<script src="assets/preferences.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+</head>
+<body class="edition-page" id="top">
+<div class="site" id="toc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+<a class="wordmark" href="index.html"><span aria-hidden="true">[λ]</span> Hermes Lab</a>
+<nav aria-label="Main">
+<a href="index.html#catalog">All recipes</a>
+<a href="sources.html">Sources</a>
+<a class="git" href="https://github.com/kettarry/hermes-lab" rel="noreferrer" target="_blank">GitHub ↗</a>
+</nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Language">
+<a lang="en" aria-label="English" data-lang="en" href="recipe-parallel.html" aria-current="page">EN</a>
+<a lang="ru" aria-label="Русский" data-lang="ru" href="recipe-parallel.ru.html">RU</a>
+</div>
+<button id="theme" type="button" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"></path></g><path class="moon" d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><span></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="reading wrap">
+<article class="paper" id="recipe-parallel">
+<div class="around"><div class="col">
+<nav class="crumb"><a href="index.html#catalog">← Back to recipes</a><span>Running tasks   /   07</span></nav>
+<h1>When two Hermes commands actually overlapped</h1>
+<p class="stamp">Last reviewed <time datetime="2027-01-02">2027-01-02</time> · Hermes Agent 1.1.3</p>
+<p>We asked Hermes to run two independent commands in one batch. In the foreground, they ran one after the other. In the background, the processes overlapped only in the trial with an eight-second delay.</p>
+<p>We didn’t measure how much time this would save on a real task.</p>
+<figure class="overlap"><b>Two background commands with an 8-second delay each</b><div class="times" aria-hidden="true"><span>First</span><i></i><span>Second</span><i></i></div><figcaption>The second command started 3.177 s after the first. They ran concurrently for 4.824 s. The bars show rounded runtimes.</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>Run mode</th>
+<th>Delay per command</th>
+<th>Gap between starts</th>
+<th>Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foreground</td>
+<td>2 s</td>
+<td>4.225 s</td>
+<td>0 s</td>
+</tr>
+<tr>
+<td>Background</td>
+<td>2 s</td>
+<td>2.403 s</td>
+<td>0 s</td>
+</tr>
+<tr>
+<td>Foreground</td>
+<td>8 s</td>
+<td>11.607 s</td>
+<td>0 s</td>
+</tr>
+<tr>
+<td>Background</td>
+<td>8 s</td>
+<td>3.177 s</td>
+<td>4.824 s</td>
+</tr>
+</tbody>
+</table>
+<p class="intro">Each row represents one run of the pair. All commands exited with code 0. We measured elapsed time inside each process on the same PC, including the delay. These figures tell us nothing about CPU speed, token usage, or build times.</p>
+<h2>How to repeat the test</h2>
+<p>You’ll need Bash and Python 3 with <code>time.time_ns()</code>. Hermes needs access to the <code>terminal</code> tool. Both commands must run on the same computer. Send the prompt and the command below in one message.</p>
+<p class="say"><b>PROMPT FOR HERMES</b> Submit two independent terminal calls in one batch without waiting for the first result. Use the command below for the first call. For the second, replace both C1 labels with C2. Run the pair in the foreground first. Once both commands finish, run the pair again with the tool parameter background=true. Save both session IDs returned by terminal, not the OS process IDs. Show the output of each command.</p>
+<pre><code>python -I -B -S -c 'import time; print(&quot;C1&quot;,time.time_ns(),flush=True);time.sleep(8);print(&quot;C1&quot;,time.time_ns())'
+</code></pre>
+<p>For each command, the first timestamp marks the start and the second marks the finish. Subtract the later start from the earlier finish. A positive result gives you the overlap in nanoseconds. Divide by a billion to get seconds. Zero or a negative result means the processes didn’t overlap. For a shorter trial, replace <code>sleep(8)</code> with <code>sleep(2)</code>.</p>
+<p class="note">If the commands already overlap in the foreground, you may not need to run them in the background. To measure the speedup on real builds, compare how long it takes to get both outputs. If the builds write to the same directory, give each a separate directory first.</p>
+<nav class="tail">
+<a class="related" href="recipe-wait.html">Related: A background wait timed out. Is the command still running? →</a>
+<a href="index.html#catalog">← Back to recipes</a>
+<a href="sources.html">Sources →</a>
+</nav>
+</div></div>
+</article>
+</div>
+
+</main>
+</div>
+</body>
+</html>

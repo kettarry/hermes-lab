@@ -77,6 +77,8 @@ python examples/generate.py.example "A blue cup" --seed 131071 --submit
 
 Для записи используйте отдельный каталог `Speech`. FFmpeg приводит звук к монофоническому PCM 16 бит с частотой 16 кГц. Подходящий WAV можно передать сразу. Whisper.cpp с моделью `large-v3-turbo-q5_0` работает на CPU в шесть потоков. Менять режим карты не требуется.
 
+На стенде мы использовали свой скрипт `transcribe.py`. В репозиторий он не входит. Так мы запускали расшифровку:
+
 ```powershell
 python transcribe.py --input sample.mp3 --out result-ru --language ru
 ```

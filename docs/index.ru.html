@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Практические рецепты для Hermes Agent · Hermes Lab</title>
+<meta name="description" content="Здесь мы разбираем задачи, с которыми сталкиваемся в Hermes Agent . Делимся запросами и командами, показываем, как проверить результат.">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="ru" href="index.ru.html">
+<script src="assets/preferences.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+</head>
+<body class="edition-page" id="top">
+<div class="site" id="toc">
+<a class="skip" href="#main">К содержанию</a>
+<header class="mast wrap">
+<a class="wordmark" href="index.ru.html"><span aria-hidden="true">[λ]</span> Hermes Lab</a>
+<nav aria-label="Главное">
+<a href="#catalog">Все рецепты</a>
+<a href="sources.ru.html">Источники</a>
+<a class="git" href="https://github.com/kettarry/hermes-lab" rel="noreferrer" target="_blank">GitHub ↗</a>
+</nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Язык">
+<a lang="en" aria-label="English" data-lang="en" href="index.html">EN</a>
+<a lang="ru" aria-label="Русский" data-lang="ru" href="index.ru.html" aria-current="page">RU</a>
+</div>
+<button id="theme" type="button" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"></path></g><path class="moon" d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><span></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="home wrap">
+<div class="legacy"><a id="что-где-работает" href="archive.html#что-где-работает">Архив руководства →</a>
+<a id="с-чего-начать" href="archive.html#с-чего-начать">Архив руководства →</a>
+<a id="что-удалось-проверить" href="archive.html#что-удалось-проверить">Архив руководства →</a>
+<a id="что-придётся-настроить-самому" href="archive.html#что-придётся-настроить-самому">Архив руководства →</a>
+<a id="menu" href="archive.html#menu">Архив руководства →</a>
+<a id="count" href="archive.html#count">Архив руководства →</a></div>
+<p class="edition">Здесь мы разбираем задачи, с которыми сталкиваемся в <strong>Hermes Agent</strong>. Делимся запросами и командами, показываем, как проверить результат.</p>
+<div class="cover">
+<div class="lead">
+<span class="micro">С чего начать   /   Без терминала</span>
+<h1><a href="recipe-handoff.ru.html">Как продолжить работу в новом чате Hermes</a></h1>
+<p>Попроси Hermes записать, что вы решили и на чём остановились. Вставь записку в новый чат и проверь, придерживается ли Hermes принятых решений. Копировать всю переписку не придётся.</p>
+<div class="actions"><a class="primary" href="recipe-handoff.ru.html">Открыть текст запроса <span aria-hidden="true">→</span></a></div>
+</div>
+<aside class="picks" aria-labelledby="also">
+<h2 id="also" class="micro">Ещё в журнале</h2>
+<a href="recipe-check-draft.ru.html"><span>Как сверить черновик с последними договорённостями</span></a>
+<a href="recipe-parallel.ru.html"><span>Когда две команды Hermes действительно работали одновременно</span></a>
+<a href="recipe-empty.ru.html"><span>Python завершился без ошибок, хотя ни один тест не запустился</span></a>
+</aside>
+</div>
+<div class="work" id="catalog" tabindex="-1">
+<div class="index">
+<div class="contents"><h2>Все рецепты</h2><span class="count" id="matches" role="status">15</span></div>
+<div class="search" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"></circle><path d="M15 15L22 22"></path></svg>
+<label for="query" class="sr">Найти рецепт по проблеме или команде</label>
+<input type="search" aria-describedby="matches" placeholder="Например, код 0 или таймаут" id="query" autocomplete="off" spellcheck="false">
+<button type="button" class="clear" hidden>Сбросить</button>
+</div>
+<div class="noitems" hidden>Ничего не нашлось. <button type="button" class="restore">Показать все рецепты</button></div>
+<div class="journal">
+<div class="group"><h2>Чат и контекст</h2><div>
+<a class="entry" href="recipe-handoff.ru.html" data-find="handoff записка запомнить передать перенос из старого чата память контекст рассадка handoff note continue memory transfer context seating prompt start over fresh chat Chat and context How to pick up a task in a new Hermes chat Чат и контекст Как продолжить работу в новом чате Hermes"><span class="idx">01</span><span class="name">Как продолжить работу в новом чате Hermes</span></a>
+<a class="entry" href="recipe-check-draft.ru.html" data-find="check-draft источники текст правки письмо ошибки договоренности заметки сверка фактов notes verify fact check draft invitation Chat and context How to check a draft against the latest notes Чат и контекст Как сверить черновик с последними договорённостями"><span class="idx">02</span><span class="name">Как сверить черновик с последними договорённостями</span></a>
+<a class="entry" href="recipe-start.ru.html" data-find="start агент ответ решение требования диалог облако офлайн follow-up cloud offline preferences decision requirements Chat and context How to tell if Hermes mistook a question for a decision Чат и контекст Как проверить, не принял ли Hermes вопрос за решение"><span class="idx">03</span><span class="name">Как проверить, не принял ли Hermes вопрос за решение</span></a>
+</div></div>
+<div class="group"><h2>Инструкции и навыки</h2><div>
+<a class="entry" href="recipe-inside.ru.html" data-find="inside правила обновить refresh-prompts sessions settings session prompt refresh chat rules instructions Instructions and skills Did an existing chat pick up your SOUL.md change? SOUL.md refresh-prompts hermes sessions list ID hermes sessions refresh-prompts --session ID --json --status Инструкции и навыки Как проверить, учёл ли старый чат правку SOUL.md SOUL.md refresh-prompts hermes sessions list ID hermes sessions refresh-prompts --session ID --json --status"><span class="idx">04</span><span class="name">Как проверить, учёл ли старый чат правку SOUL.md</span></a>
+<a class="entry" href="recipe-profiles.ru.html" data-find="profiles skills list --enabled-only skill_view writer skills missing agent assistant enabled list Instructions and skills How to check whether a skill is available in the right profile default writer hermes profile list hermes -p default config path hermes -p writer config path hermes -p default skills list --enabled-only hermes -p writer skills list --enabled-only config path russian-editor delivery-workflow hermes -p writer skills list SKILL.md skill_view Инструкции и навыки Как проверить, доступен ли навык в нужном профиле default writer hermes profile list hermes -p default config path hermes -p writer config path hermes -p default skills list --enabled-only hermes -p writer skills list --enabled-only config path russian-editor delivery-workflow hermes -p writer skills list SKILL.md skill_view"><span class="idx">05</span><span class="name">Как проверить, доступен ли навык в нужном профиле</span></a>
+<a class="entry" href="recipe-skills.ru.html" data-find="skills короткая инструкция контекст SKILL.md токены instructions rules tokens context Instructions and skills How to shorten a skill without losing mandatory rules references/totals.md references/mail.md totals.md mail.md Инструкции и навыки Как сократить навык и сохранить обязательные правила references/totals.md references/mail.md totals.md mail.md"><span class="idx">06</span><span class="name">Как сократить навык и сохранить обязательные правила</span></a>
+</div></div>
+<div class="group"><h2>Выполнение задач</h2><div>
+<a class="entry" href="recipe-parallel.ru.html" data-find="parallel запуск параллельно terminal background пересечение процессов фон run parallel together concurrently processes overlap background terminal task timing Running tasks When two Hermes commands actually overlapped time.time_ns() terminal python -I -B -S -c &#x27;import time; print(&quot;C1&quot;,time.time_ns(),flush=True);time.sleep(8);print(&quot;C1&quot;,time.time_ns())&#x27; sleep(8) sleep(2) Выполнение задач Когда две команды Hermes действительно работали одновременно time.time_ns() terminal python -I -B -S -c &#x27;import time; print(&quot;C1&quot;,time.time_ns(),flush=True);time.sleep(8);print(&quot;C1&quot;,time.time_ns())&#x27; sleep(8) sleep(2)"><span class="idx">07</span><span class="name">Когда две команды Hermes действительно работали одновременно</span></a>
+<a class="entry" href="recipe-wait.ru.html" data-find="wait таймаут завис процесс process_manage время ожидания background stuck running process timeout hang wait Running tasks A background wait timed out. Is the command still running? timeout terminal time.time_ns() python -c &#x27;import time; print(&quot;begin&quot;,time.time_ns(),flush=True);time.sleep(14);print(&quot;end&quot;,time.time_ns())&#x27; timeout process_running: true exited Выполнение задач Истекло время ожидания. Работает ли ещё фоновая команда? timeout terminal time.time_ns() python -c &#x27;import time; print(&quot;begin&quot;,time.time_ns(),flush=True);time.sleep(14);print(&quot;end&quot;,time.time_ns())&#x27; timeout process_running: true exited"><span class="idx">08</span><span class="name">Истекло время ожидания. Работает ли ещё фоновая команда?</span></a>
+<a class="entry" href="recipe-field.ru.html" data-find="field карточка заблокирована доска история запусков blocked completed done board history blocked completed done task attempts Running tasks Why does a completed Kanban task have a blocked run in its history? done hermes kanban boards list BOARD hermes kanban --board BOARD list TASK hermes kanban --board BOARD show TASK --json jq hermes kanban --board BOARD show TASK --json | jq &#x27;{ status: .task.status, runs: [.runs[] | {id,outcome}], bound: [.events[] | select(.kind==&quot;worker_bound&quot;) | .run_id] }&#x27; runs bound hermes kanban --board BOARD show TASK Выполнение задач Почему в истории закрытой задачи Kanban есть блокировка done hermes kanban boards list BOARD hermes kanban --board BOARD list TASK hermes kanban --board BOARD show TASK --json jq hermes kanban --board BOARD show TASK --json | jq &#x27;{ status: .task.status, runs: [.runs[] | {id,outcome}], bound: [.events[] | select(.kind==&quot;worker_bound&quot;) | .run_id] }&#x27; runs bound hermes kanban --board BOARD show TASK"><span class="idx">09</span><span class="name">Почему в истории закрытой задачи Kanban есть блокировка</span></a>
+<a class="entry" href="recipe-cron.ru.html" data-find="cron расписание уведомления тишина сообщения notifications schedule silent monitor delivery Running tasks How to check whether a scheduled Hermes job ran JOB_ID hermes cron status hermes cron list --all hermes cron runs JOB_ID --limit 2 completed delivery=nothing sent hermes cron create --help --script --no-agent --monitor-script Выполнение задач Как проверить, запускалось ли задание Hermes по расписанию JOB_ID hermes cron status hermes cron list --all hermes cron runs JOB_ID --limit 2 completed delivery=nothing sent hermes cron create --help --script --no-agent --monitor-script"><span class="idx">10</span><span class="name">Как проверить, запускалось ли задание Hermes по расписанию</span></a>
+</div></div>
+<div class="group"><h2>Проверка результата</h2><div>
+<a class="entry" href="recipe-transfer.ru.html" data-find="transfer передача файлов получатель цитата sha256 контрольная сумма Mac Windows checksum hash download file proof edit verify read recipient Checking results How to check whether the agent used the right file sample.txt sample.txt (Get-FileHash -Algorithm SHA256 -LiteralPath &#x27;sample.txt&#x27;).Hash shasum -a 256 sample.txt shasum Проверка результата Как проверить, что агент работал с нужным файлом sample.txt sample.txt (Get-FileHash -Algorithm SHA256 -LiteralPath &#x27;sample.txt&#x27;).Hash shasum -a 256 sample.txt shasum"><span class="idx">11</span><span class="name">Как проверить, что агент работал с нужным файлом</span></a>
+<a class="entry" href="recipe-empty.ru.html" data-find="empty код 0 код выхода 0 тесты пустой вывод unittest ran 0 tests python empty output success return exit code 0 discovery unit tests Checking results Python exited successfully without running a single test test_errors test_forward test_invalid_submission_response python -B examples/test_generate.py -v Ran 0 tests python -B -m unittest discover -s examples -p &#x27;test_generate.py&#x27; -v test_errors test_forward test_invalid_submission_response python -B -m unittest discover -s examples -p &#x27;test_mistyped.py&#x27; -v unittest Ran 0 tests NO TESTS RAN Проверка результата Python завершился без ошибок, хотя ни один тест не запустился test_errors test_forward test_invalid_submission_response python -B examples/test_generate.py -v Ran 0 tests python -B -m unittest discover -s examples -p &#x27;test_generate.py&#x27; -v test_errors test_forward test_invalid_submission_response python -B -m unittest discover -s examples -p &#x27;test_mistyped.py&#x27; -v unittest Ran 0 tests NO TESTS RAN"><span class="idx">12</span><span class="name">Python завершился без ошибок, хотя ни один тест не запустился</span></a>
+<a class="entry" href="recipe-cleanup.ru.html" data-find="cleanup git status ignored worktree удаление чисто remove directory clean folder git ignored untracked hidden files Checking results How to find files Git ignores before deleting a directory git status git --no-optional-locks status --short --untracked-files=normal git --no-optional-locks status --short --ignored --untracked-files=normal git worktree list --porcelain --ignored !! !! Проверка результата Как перед удалением папки найти файлы, которые игнорирует Git git status git --no-optional-locks status --short --untracked-files=normal git --no-optional-locks status --short --ignored --untracked-files=normal git worktree list --porcelain --ignored !! !!"><span class="idx">13</span><span class="name">Как перед удалением папки найти файлы, которые игнорирует Git</span></a>
+</div></div>
+<div class="group"><h2>Инструменты и окружение</h2><div>
+<a class="entry" href="recipe-winpath.ru.html" data-find="winpath windows путь path pwd folder error windows shell path directory not found Tools and environment Git Bash can open a directory, but Python can’t find it at the same path cd python pwd pwd -W python -I -B -S -c &#x27;from pathlib import Path; import sys; print([Path(p).is_dir() for p in sys.argv[1:]])&#x27; &quot;$PWD&quot; &quot;$(pwd -W)&quot; /c/… C:/… [False, True] &quot;$(pwd -W)&quot; [True, True] Инструменты и окружение Git Bash открывает папку, а Python не находит её по тому же пути cd python pwd pwd -W python -I -B -S -c &#x27;from pathlib import Path; import sys; print([Path(p).is_dir() for p in sys.argv[1:]])&#x27; &quot;$PWD&quot; &quot;$(pwd -W)&quot; /c/… C:/… [False, True] &quot;$(pwd -W)&quot; [True, True]"><span class="idx">14</span><span class="name">Git Bash открывает папку, а Python не находит её по тому же пути</span></a>
+<a class="entry" href="recipe-png.ru.html" data-find="png запрос рендер видеокарта задание prompt seed job render dry run offline Tools and environment How to inspect a ComfyUI job without starting a render python -B examples/generate.py.example &quot;A blue cup&quot; --seed 42 A blue cup prompt_id --submit --port 0 --port 0 --seed 42 --seed 43 noise_seed RandomNoise CLIPTextEncode A blue cup Инструменты и окружение Как проверить задание для ComfyUI без запуска генерации python -B examples/generate.py.example &quot;A blue cup&quot; --seed 42 A blue cup prompt_id --submit --port 0 --port 0 --seed 42 --seed 43 RandomNoise noise_seed CLIPTextEncode A blue cup"><span class="idx">15</span><span class="name">Как проверить задание для ComfyUI без запуска генерации</span></a>
+</div></div>
+</div>
+</div>
+</div>
+<footer><a href="later.ru.html">Что осталось за рамками</a><a href="sources.ru.html">Условия и источники</a><a href="archive.html">Архив руководства</a></footer>
+</div>
+
+</main>
+</div>
+</body>
+</html>

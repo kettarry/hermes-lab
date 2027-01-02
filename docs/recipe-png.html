@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How to inspect a ComfyUI job without starting a render · Hermes Lab</title>
+<meta name="description" content="You can check the prompt, seed and image dimensions before using a GPU. You’ll need the example files and Python 3.11 or later. You don’t need a ComfyUI server or a second computer">
+<link rel="alternate" hreflang="en" href="recipe-png.html">
+<link rel="alternate" hreflang="ru" href="recipe-png.ru.html">
+<script src="assets/preferences.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+</head>
+<body class="edition-page" id="top">
+<div class="site" id="toc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+<a class="wordmark" href="index.html"><span aria-hidden="true">[λ]</span> Hermes Lab</a>
+<nav aria-label="Main">
+<a href="index.html#catalog">All recipes</a>
+<a href="sources.html">Sources</a>
+<a class="git" href="https://github.com/kettarry/hermes-lab" rel="noreferrer" target="_blank">GitHub ↗</a>
+</nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Language">
+<a lang="en" aria-label="English" data-lang="en" href="recipe-png.html" aria-current="page">EN</a>
+<a lang="ru" aria-label="Русский" data-lang="ru" href="recipe-png.ru.html">RU</a>
+</div>
+<button id="theme" type="button" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"></path></g><path class="moon" d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><span></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="reading wrap">
+<article class="paper" id="recipe-png">
+<div class="around"><div class="col">
+<nav class="crumb"><a href="index.html#catalog">← Back to recipes</a><span>Tools and environment   /   15</span></nav>
+<h1>How to inspect a ComfyUI job without starting a render</h1>
+<p class="stamp">Last reviewed <time datetime="2027-01-02">2027-01-02</time> · Hermes Agent 1.1.3</p>
+<p>You can check the prompt, seed and image dimensions before using a GPU. You’ll need the example files and Python 3.11 or later. You don’t need a ComfyUI server or a second computer.</p>
+<p>Download <a href="https://github.com/kettarry/hermes-lab/tree/ffa6334f06fe1addc6039efebf24987bb9fe13fd">Hermes Lab at revision ffa6334f</a>. Run this command from the project root:</p>
+<pre><code>python -B examples/generate.py.example &quot;A blue cup&quot; --seed 42
+</code></pre>
+<p>Our output included <code>A blue cup</code>, a random seed of 42 and dimensions of 1024 × 1024. There was no <code>prompt_id</code> field. That’s expected: without <code>--submit</code>, the client only prints the job description as JSON. Add <code>--port 0</code> and the client will report an error before sending anything.<sup><a href="sources.html#ref8">[8]</a></sup></p>
+<p>Return to the original command without <code>--port 0</code> and replace <code>--seed 42</code> with <code>--seed 43</code>. Look for <code>noise_seed</code> in the <code>RandomNoise</code> node. It should now be 43, while <code>CLIPTextEncode</code> still contains <code>A blue cup</code>. A JSON document is not a render receipt. This test doesn’t tell you if the model files exist on a server.</p>
+<nav class="tail">
+<a class="related" href="recipe-empty.html">Related: Python exited successfully without running a single test →</a>
+<a href="index.html#catalog">← Back to recipes</a>
+<a href="sources.html">Sources →</a>
+</nav>
+</div></div>
+</article>
+</div>
+
+</main>
+</div>
+</body>
+</html>

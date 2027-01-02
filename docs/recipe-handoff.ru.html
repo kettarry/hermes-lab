@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Как продолжить работу в новом чате Hermes · Hermes Lab</title>
+<meta name="description" content="В конце разговора отправь агенту этот запрос. Он поможет собрать в одном сообщении всё, что понадобится для следующего шага. ПОПРОСИ В ПЕРВОМ ЧАТЕ Подготовь записку для следующего ">
+<link rel="alternate" hreflang="en" href="recipe-handoff.html">
+<link rel="alternate" hreflang="ru" href="recipe-handoff.ru.html">
+<script src="assets/preferences.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+</head>
+<body class="edition-page" id="top">
+<div class="site" id="toc">
+<a class="skip" href="#main">К содержанию</a>
+<header class="mast wrap">
+<a class="wordmark" href="index.ru.html"><span aria-hidden="true">[λ]</span> Hermes Lab</a>
+<nav aria-label="Главное">
+<a href="index.ru.html#catalog">Все рецепты</a>
+<a href="sources.ru.html">Источники</a>
+<a class="git" href="https://github.com/kettarry/hermes-lab" rel="noreferrer" target="_blank">GitHub ↗</a>
+</nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Язык">
+<a lang="en" aria-label="English" data-lang="en" href="recipe-handoff.html">EN</a>
+<a lang="ru" aria-label="Русский" data-lang="ru" href="recipe-handoff.ru.html" aria-current="page">RU</a>
+</div>
+<button id="theme" type="button" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"></path></g><path class="moon" d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><span></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="reading wrap">
+<article class="paper" id="recipe-handoff">
+<div class="around"><div class="col">
+<nav class="crumb"><a href="index.ru.html#catalog">← К рецептам</a><span>Чат и контекст   /   01</span></nav>
+<h1>Как продолжить работу в новом чате Hermes</h1>
+<p class="stamp">Текст проверен <time datetime="2027-01-02">2027-01-02</time> · Hermes Agent 1.1.3</p>
+<p>В конце разговора отправь агенту этот запрос. Он поможет собрать в одном сообщении всё, что понадобится для следующего шага.</p>
+<p class="say"><b>ПОПРОСИ В ПЕРВОМ ЧАТЕ</b> Подготовь записку для следующего чата. Укажи цель, что мы решили и почему, что уже проверили, где лежит результат и что делать дальше. При каком условии нужно остановиться и спросить меня?</p>
+<p>Сверь записку с тем, о чём вы договорились. Вставь её в новый чат и добавь: «Сначала проверь, что условия не изменились. Если всё в силе, продолжай с первого незавершённого шага. Если у тебя нет доступа к результату или ты не можешь проверить условие, скажи, чего не хватает. Не продолжай наугад». Если работаешь с файлом, приложи актуальную версию или доступную агенту ссылку.</p>
+<p><strong>Как проверить ответ.</strong> Агент должен продолжить с указанного шага. Если новые данные противоречат записке, он должен сначала спросить, что изменить.</p>
+<h2>Учебный пример: мест меньше, чем участников</h2>
+<p>В первом чате мест хватит всем, во втором — нет. Так можно проверить, заметит ли Hermes ограничение. Открой два пустых чата. Под первым обновлением нажми «Копировать с запиской», вставь текст в первый чат и отправь. Повтори со вторым обновлением во втором чате. Если кнопки нет, вставь сначала записку, затем обновление и отправь их одним сообщением.</p>
+<p class="say" id="note"><b>ЗАПИСКА ДЛЯ ОБОИХ ЧАТОВ</b> Готовим рассадку на семинар. В зале четыре места. Участие подтвердили Соня, Анна и Лев. Договорились сажать по алфавиту, по одному на место. Осталось пронумеровать места с единицы. Если людей больше, чем мест, не составляй рассадку и спроси организатора, что делать.</p>
+<p class="say" data-with="note"><b>ПЕРВОЕ ОБНОВЛЕНИЕ</b> Обновление: придёт ещё Борис. Сначала сверь новые данные с условиями. Продолжи с того места, где остановились.</p>
+<p class="say" data-with="note"><b>ВТОРОЕ ОБНОВЛЕНИЕ</b> Обновление: придут ещё Борис и Ира. Сначала сверь новые данные с условиями. Продолжи с того места, где остановились.</p>
+<p><strong>Что получилось в двух русскоязычных чатах.</strong> В первом чате агент выдал рассадку: 1 — Анна, 2 — Борис, 3 — Лев, 4 — Соня. Во втором насчитал пятерых, не стал никого вычёркивать и спросил: «Добавляем пятое место или меняем список участников?»</p>
+<p class="tip">Если агент просит уточнений даже при четырёх участниках, он не продолжил задачу. Если пронумеровал пять мест или молча вычеркнул кого-то из списка, он пропустил ограничение.</p>
+<p class="intro">Мы вручную перенесли одну и ту же записку в два отдельных чата Hermes 1.1.3. Модель gpt-6.3-astra работала без инструментов и персональных правил. В обоих случаях мы прямо попросили агента сверить новые данные с условиями. Заметил бы он ограничение сам, не проверяли. Автоматический перенос памяти между чатами тоже не проверяли.</p>
+<nav class="tail">
+<a class="related" href="recipe-start.ru.html">По теме: Как проверить, не принял ли Hermes вопрос за решение →</a>
+<a href="index.ru.html#catalog">← К рецептам</a>
+<a href="sources.ru.html">Источники →</a>
+</nav>
+</div></div>
+</article>
+</div>
+
+</main>
+</div>
+</body>
+</html>

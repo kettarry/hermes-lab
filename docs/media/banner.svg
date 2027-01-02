@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400" viewBox="0 0 1600 400" role="img" aria-labelledby="title">
-  <title id="title">Hermes Lab · REMOTE RENDERING + A2A</title>
+  <title id="title">Hermes Lab · PRACTICAL GUIDES TO HERMES AGENT</title>
   <defs>
     <radialGradient id="sky" cx="82%" cy="47%" r="70%">
       <stop stop-color="#94bcff" stop-opacity=".17"/><stop offset="1" stop-color="#94bcff" stop-opacity="0"/>
@@ -12,8 +12,8 @@
   <rect width="1600" height="400" fill="url(#sky)"/>
   <rect x="960" width="640" height="400" fill="url(#mesh)"/>
   <g font-family="Consolas, monospace" font-size="32" letter-spacing="5">
-    <text x="82" y="91" fill="#94bcff" font-weight="bold">WINDOWS / macOS</text>
-    <text x="82" y="335" fill="#b0f2d3" letter-spacing="4">REMOTE RENDERING + A2A</text>
+    <text x="82" y="91" fill="#94bcff" font-weight="bold">FIELD NOTES   /   EN + RU</text>
+    <text x="82" y="335" fill="#b0f2d3" letter-spacing="4">PRACTICAL GUIDES TO HERMES AGENT</text>
   </g>
   <text x="72" y="252" fill="#fafafa" font-family="Arial, sans-serif" font-size="146" font-weight="bold" letter-spacing="-5">Hermes Lab</text>
   <g transform="translate(1270 200)" fill="none" stroke="#94bcff" stroke-linejoin="round" stroke-linecap="round">

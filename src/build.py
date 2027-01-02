@@ -5,6 +5,7 @@ from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from journal import journal
 from markdown import Markdown
 from markdown.extensions.toc import TocExtension, slugify_unicode
 
@@ -82,10 +83,17 @@ def main():
     pages = sorted(map(load, (SRC / 'content').glob('*.md')), key=lambda p: p['order'])
     if not pages or [p['order'] for p in pages] != list(range(1, len(pages)+1)):
         raise ValueError('Expected consecutive page order starting at 1')
+    # Only the former home page changes address. Keep all other guide URLs and IDs.
+    pages[0]['slug'] = 'archive'
+    output = {}
     for i, page in enumerate(pages):
-        target = DOCS / (page['slug'] + '.html')
-        target.write_text(render(template, pages, i), encoding='utf8', newline='\n')
-    print(f'Built {len(pages)} pages: ' + ', '.join(p['slug'] for p in pages))
+        text = render(template, pages, i).replace('href="index.html', 'href="archive.html')
+        output[page['slug'] + '.html'] = text
+    old_ids = re.findall(r'<h2 id="([^"]+)"', output['archive.html'])
+    output.update(journal(old_ids + ['menu', 'count']))
+    for name, text in output.items():
+        (DOCS / name).write_text(text, encoding='utf8', newline='\n')
+    print(f'Built {len(output)} pages ({len(pages)} in the archive)')
 
 
 if __name__ == '__main__':

@@ -1,4 +1,5 @@
 """Offline checks for the published tree and examples."""
+import json
 import os
 import re
 from html.parser import HTMLParser
@@ -24,6 +25,7 @@ class Document(HTMLParser):
         self.path = path
         self.ids = set()
         self.links = []
+        self.entries = []
         self.headings = []
         self.sections = []
         self.pages = []
@@ -48,6 +50,8 @@ class Document(HTMLParser):
             self.nav = a.get('class')
         if tag in ('h1', 'h2'):
             self.headings.append((tag, a.get('id')))
+        if tag == 'a' and a.get('class') == 'entry':
+            self.entries.append(a['href'])
         if tag == 'img':
             self.images.append(Path(a['src']).stem)
         if tag == 'a' and self.nav == 'pages':
@@ -62,22 +66,38 @@ class Document(HTMLParser):
 
 
 def check():
-    names = [s + '.html' for s in PAGES]
+    archive = ['archive.html', *(s + '.html' for s in PAGES[1:])]
+    catalog = json.loads(Path('src/catalog.json').read_text(encoding='utf8'))
+    slugs = [r['slug'] for section in catalog for r in section['recipes']]
+    journal = ['index', 'sources', 'later', *('recipe-' + s for s in slugs)]
+    names = archive + [key + ext for key in journal for ext in ('.html', '.ru.html')]
     require({p.stem for p in Path('src/content').glob('*.md')} == set(PAGES), 'source set')
     require({p.name for p in DOCS.glob('*.html')} == set(names), 'missing or stale HTML')
     docs = {DOCS / n: Document(DOCS / n) for n in names}
     images = []
     for path, doc in docs.items():
         require(sum(t == 'h1' for t, _ in doc.headings) == 1, f'{path}: h1')
-        require(doc.pages == names, f'{path}: navigation')
+        if path.name not in archive:
+            continue
+        require(doc.pages == archive, f'{path}: navigation')
         require(doc.sections and doc.sections == ['#' + i for t, i in doc.headings if t == 'h2'], f'{path}: TOC')
         images.extend(doc.images)
+    for suffix in ('.html', '.ru.html'):
+        home = docs[DOCS / ('index' + suffix)]
+        expected = ['recipe-' + s + suffix for s in slugs]
+        require(home.entries == expected, f'{home.path}: catalog order')
+        require('catalog' in home.ids, f'{home.path}: catalog missing')
+        for slug, name in zip(slugs, expected):
+            doc = docs[DOCS / name]
+            require('recipe-' + slug in doc.ids and 'index' + suffix + '#catalog' in doc.links,
+                    f'{doc.path}: missing article or return link')
     files = list((DOCS / 'assets/diagrams').glob('*.svg'))
     require(set(images) == DIAGRAMS == {p.stem for p in files}, 'diagram set')
     for path in files:
         require(ET.parse(path).getroot().tag == '{http://www.w3.org/2000/svg}svg', str(path))
     count = 0
-    for doc in [*docs.values(), Document(Path('README.md')), Document(Path('examples/README.md'))]:
+    guides = ['README.md', 'README.ru.md', 'examples/README.md', 'docs/guide.md', 'docs/guide.ru.md']
+    for doc in [*docs.values(), *(Document(Path(p)) for p in guides)]:
         for link in doc.links:
             url = urlsplit(link)
             if url.scheme in ('http', 'https'):
@@ -107,6 +127,9 @@ def check():
             text = p.read_text(encoding='utf8')
             require(not forbidden.search(text), f'private marker: {p}')
             if p.suffix in {'.md', '.html', '.svg'}:
+                # A search input hint is an HTML attribute, not draft prose.
+                if p.suffix == '.html':
+                    text = re.sub(r'(<input\s[^>]*?) placeholder="[^"]*"', r'\1', text)
                 require(not unfinished.search(text), f'unfinished section: {p}')
     print('OK: no forbidden identifiers or secret markers')
 

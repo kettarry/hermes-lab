@@ -13,9 +13,9 @@
 <a class="skip" href="#main">К статье</a>
 <div class="layout">
 <aside>
-<div class="mast"><a class="brand" href="index.html"><span aria-hidden="true">[λ]</span> hermes-lab</a><button hidden aria-controls="menu" aria-expanded="false">Оглавление</button></div>
+<div class="mast"><a class="brand" href="archive.html"><span aria-hidden="true">[λ]</span> hermes-lab</a><button hidden aria-controls="menu" aria-expanded="false">Оглавление</button></div>
 <div id="menu">
-<nav class="pages" aria-label="Страницы"><a href="index.html">Обзор</a>
+<nav class="pages" aria-label="Страницы"><a href="archive.html">Обзор</a>
 <a href="lab.html">Лаборатория</a>
 <a href="hermes.html">Два Hermes</a>
 <a href="workflow.html">Kanban</a>
@@ -32,6 +32,7 @@
 </div>
 </aside>
 <main id="main" tabindex="-1">
+<p class="callout warn"><strong>Архив · декабрь 2026.</strong> Здесь описана прежняя конфигурация. Сейчас мы не запускаем ComfyUI при входе в Windows и не заводим карточку Kanban для каждой задачи. <a href="index.ru.html">Перейти в журнал →</a></p>
 <article>
 <header><div class="eyebrow">06 / 08 · Как повторить</div>
 <h1>Повторить у себя</h1><p class="lead">Выберите, что хотите получить: PNG на Mac, ответ второго агента или оба результата. Для каждого канала нужны свои права и свой тест.</p></header>
@@ -43,7 +44,7 @@
 <figure><a href="assets/diagrams/reproduce-pipeline.svg"><img src="assets/diagrams/reproduce-pipeline.svg" alt="Как повторить стенд. Увеличить схему"></a><figcaption>Сначала настрой локальные модели по очереди, затем SSH, A2A и при необходимости drop. В конце проверь каждый канал отдельно.</figcaption></figure>
 
 <h2 id="подготовьте-машины">Подготовьте машины</h2>
-<p>Начните в доверенной локальной сети. На обеих машинах нужны копия репозитория и Python 3. В командах ниже <code>python</code> означает Python 3; на Mac это может быть <code>python3</code>.</p>
+<p>Начните в доверенной локальной сети. На обеих машинах нужны копия репозитория и Python 3.11 или новее. Если на Mac нет команды <code>python</code>, используйте <code>python3</code>.</p>
 <p>На Windows подготовьте OpenSSH Server и отдельную учётную запись без интерактивных сеансов для каждого выбранного канала. На Mac создайте для каждой новую пару ключей. На сервер передайте только публичную часть. По консоли Windows независимо сверьте ключ хоста и закрепите его на Mac для точного имени <code>&lt;LAB_HOST&gt;</code> и порта <code>&lt;SSH_PORT&gt;</code>. В частной копии <code>examples/ssh_config.example</code> замените обозначения, проверьте пути к ключам и сохраните файл как <code>ssh_config</code> вне Git.</p>
 <p>По <a href="link.html">политике SSH</a> разрешите для рендера только цель <code>127.0.0.1:8188</code>, для A2A — цель <code>127.0.0.1:9900</code> и обратный слушатель <code>127.0.0.1:9902</code>. Проверьте фактические ограничения каждой записи, включая запрет команд. Не открывайте порты приложений в домашнюю сеть или в интернет даже на время проверки.</p>
 <h2 id="поднимите-мосты">Поднимите мосты</h2>
@@ -147,7 +148,7 @@ hermes tools list --platform a2a
 <li>Drop: выбран правильный получатель, <code>ping</code> успешен, полные SHA-256 совпали.</li>
 <li>Рендер: <code>/system_stats</code> показывает ожидаемую GPU, очередь до запуска пуста, по <code>prompt_id</code> найден результат, PNG открывается и соответствует графу.</li>
 </ul>
-<p>Включите в акт только выбранные каналы. Для сравнения посмотрите <a href="index.html#что-удалось-проверить">результаты стенда</a>. Не публикуйте <code>.env</code>, ключи, рабочие профили и архивы с персональными настройками.</p>
+<p>Включите в акт только выбранные каналы. Для сравнения посмотрите <a href="archive.html#что-удалось-проверить">результаты стенда</a>. Не публикуйте <code>.env</code>, ключи, рабочие профили и архивы с персональными настройками.</p>
 </article>
 <nav class="pager" aria-label="Переходы"><div><a href="link.html">← Связь</a></div><div><a href="decisions.html">Решения →</a></div></nav>
 <footer> <a href="#top">Наверх ↑</a></footer>
