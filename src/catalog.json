@@ -1,0 +1,137 @@
+[
+  {
+    "en": "Chat and context",
+    "ru": "Чат и контекст",
+    "recipes": [
+      {
+        "slug": "handoff",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "start",
+        "keywords": "записка запомнить передать перенос из старого чата память контекст рассадка handoff note continue memory transfer context seating prompt start over fresh chat"
+      },
+      {
+        "slug": "check-draft",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "transfer",
+        "keywords": "источники текст правки письмо ошибки договоренности заметки сверка фактов notes verify fact check draft invitation"
+      },
+      {
+        "slug": "start",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "inside",
+        "keywords": "агент ответ решение требования диалог облако офлайн follow-up cloud offline preferences decision requirements"
+      }
+    ]
+  },
+  {
+    "en": "Instructions and skills",
+    "ru": "Инструкции и навыки",
+    "recipes": [
+      {
+        "slug": "inside",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "profiles",
+        "keywords": "правила обновить refresh-prompts sessions settings session prompt refresh chat rules instructions"
+      },
+      {
+        "slug": "profiles",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "skills",
+        "keywords": "skills list --enabled-only skill_view writer skills missing agent assistant enabled list"
+      },
+      {
+        "slug": "skills",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "inside",
+        "keywords": "короткая инструкция контекст SKILL.md токены instructions rules tokens context"
+      }
+    ]
+  },
+  {
+    "en": "Running tasks",
+    "ru": "Выполнение задач",
+    "recipes": [
+      {
+        "slug": "parallel",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "wait",
+        "keywords": "запуск параллельно terminal background пересечение процессов фон run parallel together concurrently processes overlap background terminal task timing"
+      },
+      {
+        "slug": "wait",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "field",
+        "keywords": "таймаут завис процесс process_manage время ожидания background stuck running process timeout hang wait"
+      },
+      {
+        "slug": "field",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "cron",
+        "keywords": "карточка заблокирована доска история запусков blocked completed done board history blocked completed done task attempts"
+      },
+      {
+        "slug": "cron",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "wait",
+        "keywords": "расписание уведомления тишина сообщения notifications schedule silent monitor delivery"
+      }
+    ]
+  },
+  {
+    "en": "Checking results",
+    "ru": "Проверка результата",
+    "recipes": [
+      {
+        "slug": "transfer",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "check-draft",
+        "keywords": "передача файлов получатель цитата sha256 контрольная сумма Mac Windows checksum hash download file proof edit verify read recipient"
+      },
+      {
+        "slug": "empty",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "png",
+        "keywords": "код 0 код выхода 0 тесты пустой вывод unittest ran 0 tests python empty output success return exit code 0 discovery unit tests"
+      },
+      {
+        "slug": "cleanup",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "winpath",
+        "keywords": "git status ignored worktree удаление чисто remove directory clean folder git ignored untracked hidden files"
+      }
+    ]
+  },
+  {
+    "en": "Tools and environment",
+    "ru": "Инструменты и окружение",
+    "recipes": [
+      {
+        "slug": "winpath",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "cleanup",
+        "keywords": "windows путь path pwd folder error windows shell path directory not found"
+      },
+      {
+        "slug": "png",
+        "checked": "2027-01-02",
+        "hermes": "1.1.3",
+        "related": "empty",
+        "keywords": "запрос рендер видеокарта задание prompt seed job render dry run offline"
+      }
+    ]
+  }
+]

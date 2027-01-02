@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How to find files Git ignores before deleting a directory · Hermes Lab</title>
+<meta name="description" content="By default, git status doesn’t show ignored files. One of them could be the only copy of your work. Open a terminal in the copy of the project you plan to remove. Keep the output p">
+<link rel="alternate" hreflang="en" href="recipe-cleanup.html">
+<link rel="alternate" hreflang="ru" href="recipe-cleanup.ru.html">
+<script src="assets/preferences.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+</head>
+<body class="edition-page" id="top">
+<div class="site" id="toc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+<a class="wordmark" href="index.html"><span aria-hidden="true">[λ]</span> Hermes Lab</a>
+<nav aria-label="Main">
+<a href="index.html#catalog">All recipes</a>
+<a href="sources.html">Sources</a>
+<a class="git" href="https://github.com/kettarry/hermes-lab" rel="noreferrer" target="_blank">GitHub ↗</a>
+</nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Language">
+<a lang="en" aria-label="English" data-lang="en" href="recipe-cleanup.html" aria-current="page">EN</a>
+<a lang="ru" aria-label="Русский" data-lang="ru" href="recipe-cleanup.ru.html">RU</a>
+</div>
+<button id="theme" type="button" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"></path></g><path class="moon" d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><span></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="reading wrap">
+<article class="paper" id="recipe-cleanup">
+<div class="around"><div class="col">
+<nav class="crumb"><a href="index.html#catalog">← Back to recipes</a><span>Checking results   /   13</span></nav>
+<h1>How to find files Git ignores before deleting a directory</h1>
+<p class="stamp">Last reviewed <time datetime="2027-01-02">2027-01-02</time> · Hermes Agent 1.1.3</p>
+<p>By default, <code>git status</code> doesn’t show ignored files. One of them could be the only copy of your work.</p>
+<p>Open a terminal in the copy of the project you plan to remove. Keep the output private. Even filenames can contain personal data.</p>
+<pre><code>git --no-optional-locks status --short --untracked-files=normal
+git --no-optional-locks status --short --ignored --untracked-files=normal
+git worktree list --porcelain
+</code></pre>
+<p>Our first command produced no output. The second, with <code>--ignored</code>, showed <strong>10 lines marked <code>!!</code></strong>. That doesn’t necessarily mean ten files. A single line can represent an entire directory. The third command lists Git worktrees. Check the path so you don’t confuse the main worktree with a temporary checkout of a branch. If a directory is marked <code>!!</code>, inspect its contents separately.</p>
+<p class="say"><b>WHAT TO ASK INSTEAD OF “CLEAN UP”</b> Inspect only. Show me what belongs to the current task, what I can rebuild and where the result is saved. Leave builds, local settings and files of unknown origin alone. Don’t delete or move anything.</p>
+<p>Even if the first two commands produce no output, check whether any process is using the directory and whether you have another copy of your work. Don’t delete the directory if a process is using it, if it holds your only copy or if you’re unsure.</p>
+<nav class="tail">
+<a class="related" href="recipe-winpath.html">Related: Git Bash can open a directory, but Python can’t find it at the same path →</a>
+<a href="index.html#catalog">← Back to recipes</a>
+<a href="sources.html">Sources →</a>
+</nav>
+</div></div>
+</article>
+</div>
+
+</main>
+</div>
+</body>
+</html>

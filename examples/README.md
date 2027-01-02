@@ -1,6 +1,6 @@
 # Примеры, не установщик
 
-`python kanban_watch.py` — пример для Hermes CLI: каждые 30 секунд читает доску `HERMES_KANBAN_BOARD` (по умолчанию `hermes-lab`) и печатает `KANBAN_UPDATE` при старте и изменениях. Остановка — Ctrl+C.
+Из корня репозитория запустите `python examples/kanban_watch.py`. Скрипт раз в 30 секунд читает через Hermes CLI доску, указанную в `HERMES_KANBAN_BOARD` (по умолчанию `hermes-lab`). При запуске и при изменениях он печатает `KANBAN_UPDATE`. Остановка — Ctrl+C.
 
 Копируйте в отдельный приватный каталог, уберите `.example`. Не коммитьте локальные копии и журналы. Проверяйте версии программ и контрольные суммы у поставщика: `artifacts.lock.json` относится к изображениям и речи, не к GGUF.
 
@@ -41,7 +41,7 @@ python examples/a2a_smoke.py --port 9902 --agent grom --token-file "<PRIVATE_TOK
 
 Только корневой маршрут [Hermes A2A 1.0](https://hermesagent.com/docs/user-guide/messaging/a2a) без tenant: `GET /.well-known/agent-card.json`, затем JSON-RPC 2.0 на `POST /` с `A2A-Version: 1.0`. См. [обработчики](https://github.com/NousResearch/hermes-agent/blob/main/plugins/platforms/a2a/adapter.py) и [формат ответа](https://github.com/NousResearch/hermes-agent/blob/main/plugins/platforms/a2a/protocol.py). Скрипт не ищет альтернативные пути и не использует URL карточки, прокси или перенаправления.
 
-После сверки имени и интерфейса `ListTasks` должен вернуть 401 без авторизации и 200 со списком задач с авторизацией. Затем **один реальный вызов агента** через `SendMessage` (может расходовать квоту) и `GetTask` по полученному ID. Успех — оба состояния `TASK_STATE_COMPLETED` и точное эхо случайной строки в артефакте `GetTask` или, если артефактов нет, в сообщении агента. `INPUT_REQUIRED` и один лишь HTTP 200 не подходят.
+После сверки имени и интерфейса `ListTasks` должен вернуть 401 без авторизации и 200 со списком задач с авторизацией. Затем **один реальный вызов агента** через `SendMessage` (может расходовать квоту) и `GetTask` по полученному ID. Успех — оба состояния `TASK_STATE_COMPLETED` и точное эхо случайной строки в артефакте `GetTask` или, если артефактов нет, в сообщении агента. `TASK_STATE_INPUT_REQUIRED` и один лишь HTTP 200 не подходят.
 
 Лимит тела ответа — 256 КиБ, таймаут сокета — 150 с для отправки и 15 с для остальных запросов. При сбое автоматического повтора нет. Если напечатан `task_id`, проверьте его через `GetTask`; если ID неизвестен, проверьте журнал получателя перед повторным запуском.
 

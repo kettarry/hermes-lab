@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Как проверить задание для ComfyUI без запуска генерации · Hermes Lab</title>
+<meta name="description" content="Проверь запрос, начальное число и размеры картинки до запуска на видеокарте. Понадобятся файлы примера и Python 3.11 или новее. Сервер ComfyUI и второй компьютер не понадобятся. Ск">
+<link rel="alternate" hreflang="en" href="recipe-png.html">
+<link rel="alternate" hreflang="ru" href="recipe-png.ru.html">
+<script src="assets/preferences.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+</head>
+<body class="edition-page" id="top">
+<div class="site" id="toc">
+<a class="skip" href="#main">К содержанию</a>
+<header class="mast wrap">
+<a class="wordmark" href="index.ru.html"><span aria-hidden="true">[λ]</span> Hermes Lab</a>
+<nav aria-label="Главное">
+<a href="index.ru.html#catalog">Все рецепты</a>
+<a href="sources.ru.html">Источники</a>
+<a class="git" href="https://github.com/kettarry/hermes-lab" rel="noreferrer" target="_blank">GitHub ↗</a>
+</nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Язык">
+<a lang="en" aria-label="English" data-lang="en" href="recipe-png.html">EN</a>
+<a lang="ru" aria-label="Русский" data-lang="ru" href="recipe-png.ru.html" aria-current="page">RU</a>
+</div>
+<button id="theme" type="button" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"></path></g><path class="moon" d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><span></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="reading wrap">
+<article class="paper" id="recipe-png">
+<div class="around"><div class="col">
+<nav class="crumb"><a href="index.ru.html#catalog">← К рецептам</a><span>Инструменты и окружение   /   15</span></nav>
+<h1>Как проверить задание для ComfyUI без запуска генерации</h1>
+<p class="stamp">Текст проверен <time datetime="2027-01-02">2027-01-02</time> · Hermes Agent 1.1.3</p>
+<p>Проверь запрос, начальное число и размеры картинки до запуска на видеокарте. Понадобятся файлы примера и Python 3.11 или новее. Сервер ComfyUI и второй компьютер не понадобятся.</p>
+<p>Скачай <a href="https://github.com/kettarry/hermes-lab/tree/ffa6334f06fe1addc6039efebf24987bb9fe13fd">Hermes Lab на ревизии ffa6334f</a>. Выполни команду из корня проекта:</p>
+<pre><code>python -B examples/generate.py.example &quot;A blue cup&quot; --seed 42
+</code></pre>
+<p>В нашем примере в вывод попали <code>A blue cup</code>, начальное значение генератора (seed) 42 и размер 1024 × 1024. Поля <code>prompt_id</code> не было. Это нормально: без <code>--submit</code> клиент только печатает описание задания в формате JSON. А если добавить <code>--port 0</code>, он сообщит об ошибке ещё до отправки.<sup><a href="sources.ru.html#ref8">[8]</a></sup></p>
+<p>Вернись к исходной команде без <code>--port 0</code> и замени <code>--seed 42</code> на <code>--seed 43</code>. В узле <code>RandomNoise</code> поле <code>noise_seed</code> должно стать равным 43, а в <code>CLIPTextEncode</code> останется <code>A blue cup</code>. JSON не подтверждает приём задания. По нему нельзя узнать, есть ли файлы модели на сервере.</p>
+<nav class="tail">
+<a class="related" href="recipe-empty.ru.html">По теме: Python завершился без ошибок, хотя ни один тест не запустился →</a>
+<a href="index.ru.html#catalog">← К рецептам</a>
+<a href="sources.ru.html">Источники →</a>
+</nav>
+</div></div>
+</article>
+</div>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Why does a completed Kanban task have a blocked run in its history? · Hermes Lab</title>
+<meta name="description" content="You received a blocked notification, but the task is already marked done. Match the run ID in the notification to the card history before creating another task. You can try this wi">
+<link rel="alternate" hreflang="en" href="recipe-field.html">
+<link rel="alternate" hreflang="ru" href="recipe-field.ru.html">
+<script src="assets/preferences.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+</head>
+<body class="edition-page" id="top">
+<div class="site" id="toc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+<a class="wordmark" href="index.html"><span aria-hidden="true">[λ]</span> Hermes Lab</a>
+<nav aria-label="Main">
+<a href="index.html#catalog">All recipes</a>
+<a href="sources.html">Sources</a>
+<a class="git" href="https://github.com/kettarry/hermes-lab" rel="noreferrer" target="_blank">GitHub ↗</a>
+</nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Language">
+<a lang="en" aria-label="English" data-lang="en" href="recipe-field.html" aria-current="page">EN</a>
+<a lang="ru" aria-label="Русский" data-lang="ru" href="recipe-field.ru.html">RU</a>
+</div>
+<button id="theme" type="button" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"></path></g><path class="moon" d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><span></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="reading wrap">
+<article class="paper" id="recipe-field">
+<div class="around"><div class="col">
+<nav class="crumb"><a href="index.html#catalog">← Back to recipes</a><span>Running tasks   /   09</span></nav>
+<h1>Why does a completed Kanban task have a blocked run in its history?</h1>
+<p class="stamp">Last reviewed <time datetime="2027-01-02">2027-01-02</time> · Hermes Agent 1.1.3</p>
+<p>You received a blocked notification, but the task is already marked done. Match the run ID in the notification to the card history before creating another task.</p>
+<p>You can try this with our example even if you don’t have a board. The original guide describes a review that stopped the release.<sup><a href="sources.html#ref2">[2]</a></sup> Here’s what we saw in the card’s history. The final status was <code>done</code>. Which run was blocked?</p>
+<table>
+<thead>
+<tr>
+<th>Run ID</th>
+<th>Worker connected</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td>yes</td>
+<td>blocked</td>
+</tr>
+<tr>
+<td>14</td>
+<td>yes</td>
+<td>completed</td>
+</tr>
+</tbody>
+</table>
+<p>To check your own task, use a board that has a run history. Find its short name with <code>hermes kanban boards list</code>. Replace <code>BOARD</code> in <code>hermes kanban --board BOARD list</code> with that name. Pick a card and use its ID in place of <code>TASK</code>.</p>
+<p>Run <code>hermes kanban --board BOARD show TASK --json</code> for the full history. If you have <code>jq</code> in Bash, you can narrow the output down to the status, runs and worker connections:</p>
+<pre><code>hermes kanban --board BOARD show TASK --json | jq '{
+  status: .task.status,
+  runs: [.runs[] | {id,outcome}],
+  bound: [.events[] | select(.kind==&quot;worker_bound&quot;) | .run_id]
+}'
+</code></pre>
+<p>Look for the run ID from the notification in <code>runs</code>. If you can’t find an ID, match the timestamp and event against the full history. The <code>bound</code> list shows runs that a worker connected to. A connection doesn’t mean the worker finished the task.</p>
+<p>If a new run is already underway, don’t create another card because of an old notification. If the latest run is blocked, read the comment locally with <code>hermes kanban --board BOARD show TASK</code>. Keep the task details private. In our case, the next review passed after the fix. To confirm the site was live, we opened it.</p>
+<nav class="tail">
+<a class="related" href="recipe-cron.html">Related: How to check whether a scheduled Hermes job ran →</a>
+<a href="index.html#catalog">← Back to recipes</a>
+<a href="sources.html">Sources →</a>
+</nav>
+</div></div>
+</article>
+</div>
+
+</main>
+</div>
+</body>
+</html>

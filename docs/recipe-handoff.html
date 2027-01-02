@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How to pick up a task in a new Hermes chat · Hermes Lab</title>
+<meta name="description" content="At the end of the conversation, send the agent this prompt. It helps pull everything you’ll need for the next step into one message. ASK IN THE FIRST CHAT Write a handoff note for ">
+<link rel="alternate" hreflang="en" href="recipe-handoff.html">
+<link rel="alternate" hreflang="ru" href="recipe-handoff.ru.html">
+<script src="assets/preferences.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+</head>
+<body class="edition-page" id="top">
+<div class="site" id="toc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+<a class="wordmark" href="index.html"><span aria-hidden="true">[λ]</span> Hermes Lab</a>
+<nav aria-label="Main">
+<a href="index.html#catalog">All recipes</a>
+<a href="sources.html">Sources</a>
+<a class="git" href="https://github.com/kettarry/hermes-lab" rel="noreferrer" target="_blank">GitHub ↗</a>
+</nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Language">
+<a lang="en" aria-label="English" data-lang="en" href="recipe-handoff.html" aria-current="page">EN</a>
+<a lang="ru" aria-label="Русский" data-lang="ru" href="recipe-handoff.ru.html">RU</a>
+</div>
+<button id="theme" type="button" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"></path></g><path class="moon" d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><span></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="reading wrap">
+<article class="paper" id="recipe-handoff">
+<div class="around"><div class="col">
+<nav class="crumb"><a href="index.html#catalog">← Back to recipes</a><span>Chat and context   /   01</span></nav>
+<h1>How to pick up a task in a new Hermes chat</h1>
+<p class="stamp">Last reviewed <time datetime="2027-01-02">2027-01-02</time> · Hermes Agent 1.1.3</p>
+<p>At the end of the conversation, send the agent this prompt. It helps pull everything you’ll need for the next step into one message.</p>
+<p class="say"><b>ASK IN THE FIRST CHAT</b> Write a handoff note for the next chat. Include the goal, what we decided and why, what we’ve already checked, where to find the result and what to do next. When should you stop and ask me before going further?</p>
+<p>Check the note against what you agreed on. Paste it into a new chat and add: “First, check whether anything has changed. If the same conditions still apply, pick up at the first unfinished step. If you can’t access the result or verify a condition, tell me what’s missing. Don’t guess.” If you’re working on a file, attach the current version or provide a link the agent can access.</p>
+<p><strong>How to check the response.</strong> The agent should resume at the step you specified. If new information conflicts with the note, the agent should first ask what to change.</p>
+<h2>Practice exercise: more people than seats</h2>
+<p>In the first chat, there’ll be enough seats for everyone. In the second, there won’t. This lets you check whether Hermes notices the limit. Open two blank chats. Click “Copy with note” under the first update, paste the text into the first chat and send it. Repeat with the second update in the second chat. If the button is missing, paste the note first, then the update, and send both as one message.</p>
+<p class="say" id="note"><b>NOTE FOR BOTH CHATS</b> We’re planning the seating for a seminar. The room has four seats. Sonya, Anna and Lev have confirmed they’ll attend. We agreed to seat people in alphabetical order, one person per seat. All that’s left is to number the seats starting at one. If there are more people than seats, don’t make a seating chart. Ask the organizer what to do.</p>
+<p class="say" data-with="note"><b>FIRST UPDATE</b> Update: Boris is coming too. First, check the new information against the constraints. Pick up where we left off.</p>
+<p class="say" data-with="note"><b>SECOND UPDATE</b> Update: Boris and Ira are coming too. First, check the new information against the constraints. Pick up where we left off.</p>
+<p><strong>Results from two Russian-language chats.</strong> The responses below are translated. In the first chat, the agent assigned the seats: 1 — Anna, 2 — Boris, 3 — Lev, 4 — Sonya. In the second, it counted five people, kept everyone on the list and asked, “Should we add a fifth seat or change the guest list?”</p>
+<p class="tip">If the agent asks for clarification even with four people, it hasn’t picked up the task. If it numbers five seats or quietly drops someone from the list, it’s missed the constraint.</p>
+<p class="intro">We manually copied the same note into two separate chats in Hermes 1.1.3. The model, gpt-6.3-astra, ran without tools or personal rules. Both times, we explicitly asked the agent to check the new information against the constraints. We didn’t test whether it would notice the limit on its own or whether memory carries over automatically between chats.</p>
+<nav class="tail">
+<a class="related" href="recipe-start.html">Related: How to tell if Hermes mistook a question for a decision →</a>
+<a href="index.html#catalog">← Back to recipes</a>
+<a href="sources.html">Sources →</a>
+</nav>
+</div></div>
+</article>
+</div>
+
+</main>
+</div>
+</body>
+</html>

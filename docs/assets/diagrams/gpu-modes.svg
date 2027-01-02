@@ -20,8 +20,8 @@
 <text x="848" y="249.5" fill="#e6eaf0" font-weight="400" text-anchor="start">Qwen · llama.cpp    :8080</text>
 <text x="848" y="274.5" fill="#e6eaf0" font-weight="400" text-anchor="start">Автозапуск: нет</text>
 <text x="848" y="299.5" fill="#e6eaf0" font-weight="400" text-anchor="start">Проверка: /health и ответ модели</text>
-<text x="600" y="198" fill="#6fb3d2" font-weight="700" text-anchor="middle">lab.ps1 switch text</text>
-<text x="600" y="297" fill="#7fc8a9" font-weight="700" text-anchor="middle">lab.ps1 switch image</text>
+<text x="600" y="198" fill="#6fb3d2" font-weight="700" text-anchor="middle">Переход к тексту</text>
+<text x="600" y="297" fill="#7fc8a9" font-weight="700" text-anchor="middle">Переход к изображениям</text>
 <text x="600" y="411" fill="#e0a45c" font-weight="700" text-anchor="middle">До смены режима проверь владельца порта и дождись завершения всех заданий.</text>
 <text x="52" y="507.0" fill="#d98c8c" font-weight="700" text-anchor="start">ПАМЯТИ НА ДВА РЕЖИМА НЕ ХВАТАЕТ</text>
 <text x="52" y="532.0" fill="#e6eaf0" font-weight="400" text-anchor="start">OOM или hostbuf_file_reader_read failed</text>

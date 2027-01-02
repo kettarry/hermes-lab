@@ -1,33 +1,22 @@
-# Домашняя AI-лаборатория и два Hermes
+# Hermes Lab
 
-![Домашняя AI-лаборатория и два Hermes](docs/media/banner.svg)
+![Hermes Lab](docs/media/banner.svg)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/kettarry/hermes-lab/ci.yml?branch=main&label=CI&style=flat)](https://github.com/kettarry/hermes-lab/actions/workflows/ci.yml?query=branch%3Amain)
 [![License](https://img.shields.io/github/license/kettarry/hermes-lab?style=flat)](LICENSE)
 
-[English](README.md) · **Русский** | **[Открыть руководство](https://kettarry.github.io/hermes-lab/)** · [Как повторить](https://kettarry.github.io/hermes-lab/reproduce.html) · [Диагностика](https://kettarry.github.io/hermes-lab/troubleshooting.html)
+[English](README.md) · **Русский** | [Открыть журнал](https://kettarry.github.io/hermes-lab/index.ru.html) · [Добавить рецепт](docs/guide.ru.md) · [Архив](https://kettarry.github.io/hermes-lab/archive.html)
 
-Отправьте с MacBook граф ComfyUI на ПК с Windows и RTX 4080. На Mac вернётся PNG, а веса модели останутся на ПК.
-Для переписки двух Hermes (Nord и Grom) есть отдельный канал A2A. Его можно настроить без GPU, а рендер — без Hermes.
+Hermes Lab — журнал практических рецептов для Hermes Agent. Для начала хватит одного чата. В каждом рецепте есть запрос или команда и способ проверить результат.
 
-[![Топология лаборатории](docs/assets/diagrams/topology.svg)](https://kettarry.github.io/hermes-lab/)
+## Попробуй сверить черновик с заметками
 
-## Проверка стенда
+Встречу перенесли с 16:00 на 17:00. В приглашении осталось старое время и сказано, что запись уже доступна, хотя это никто не подтвердил. [Дай Hermes заметки и черновик](https://kettarry.github.io/hermes-lab/recipe-check-draft.ru.html). У нас он нашёл оба расхождения, а исправленный текст в новом чате оставил без правок.
 
-По двум запросам с Mac получили два PNG 1024 × 1024. Nord получил ответ Grom и передал файл в его хранилище с проверкой SHA-256. Входящий мост Nord ответил через DeepSeek в локальном тесте на Windows; запуск моста при входе пользователя проверили отдельно.
-[Направления, замеры и границы проверок](https://kettarry.github.io/hermes-lab/index.html#что-удалось-проверить).
+Журнал можно читать без сети. Скачай репозиторий и открой `docs/index.ru.html`. Python нужен только для пересборки сайта и запуска примеров на Python. Команды для сборки и проверок есть в [инструкции для автора](docs/guide.ru.md).
 
-## Быстрый старт
+## Первая версия лаборатории
 
-Откройте руководство на Pages или скачайте репозиторий и откройте [обзор](docs/index.html) из локальной копии. Выберите [лабораторию](docs/lab.html) или [двух агентов](docs/hermes.html), сверьте [права SSH](docs/link.html) и пройдите [свой маршрут](docs/reproduce.html). Если тест не прошёл, откройте [диагностику](docs/troubleshooting.html).
+В [архиве](docs/archive.html) описано, как мы пользовались одной видеокартой с Windows и Mac и настроили обмен сообщениями между двумя агентами. Это прежняя конфигурация. Проверь [права SSH](docs/link.html), прежде чем повторять [настройку](docs/reproduce.html) или запускать [примеры](examples/README.md).
 
-В репозитории: [исходник обзора](src/content/index.md) и остальные страницы в `src/content/`, [примеры](examples/README.md), [архитектурные решения](docs/decisions.html) и [работа команды в Kanban](docs/workflow.html).
-
-## Сборка
-
-Python 3.11+ и GNU Make: `python -m pip install -r requirements.txt`, затем `make ci`.
-Для пересборки HTML достаточно `python src/build.py`. Стили, JS и SVG — в `docs/assets/`.
-
-## Статус и лицензия
-
-Это руководство, не установщик. Не добавляйте в Git `.env`, ключи, рабочие профили, веса и журналы. Условия для материалов — в [LICENSE](LICENSE), для моделей и программ — у их поставщиков.
+Это независимое руководство, не установщик. Не добавляй в Git файлы `.env`, ключи, рабочие профили, веса моделей и журналы. Условия для материалов — в [LICENSE](LICENSE). У моделей, программ и [встроенных шрифтов](docs/assets/fonts.css) свои лицензии.

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Условия проверки и источники · Hermes Lab</title>
+<meta name="description" content="Большинство команд мы проверяли на Windows 11 с Hermes Agent 1.1.3, Git Bash и Python 3.14.9. Если опыт проводили раньше, на другой версии или на Mac, мы уточнили это в самом рецеп">
+<link rel="alternate" hreflang="en" href="sources.html">
+<link rel="alternate" hreflang="ru" href="sources.ru.html">
+<script src="assets/preferences.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+</head>
+<body class="edition-page" id="top">
+<div class="site" id="toc">
+<a class="skip" href="#main">К содержанию</a>
+<header class="mast wrap">
+<a class="wordmark" href="index.ru.html"><span aria-hidden="true">[λ]</span> Hermes Lab</a>
+<nav aria-label="Главное">
+<a href="index.ru.html#catalog">Все рецепты</a>
+<a href="sources.ru.html">Источники</a>
+<a class="git" href="https://github.com/kettarry/hermes-lab" rel="noreferrer" target="_blank">GitHub ↗</a>
+</nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Язык">
+<a lang="en" aria-label="English" data-lang="en" href="sources.html">EN</a>
+<a lang="ru" aria-label="Русский" data-lang="ru" href="sources.ru.html" aria-current="page">RU</a>
+</div>
+<button id="theme" type="button" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"></path></g><path class="moon" d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><span></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="reading wrap">
+<article class="paper" id="sources">
+<div class="around"><div class="col">
+<nav class="crumb"><a href="index.ru.html#catalog">← К рецептам</a><span>Журнал</span></nav>
+<h1>Условия проверки и источники</h1>
+
+<p>Большинство команд мы проверяли на Windows 11 с Hermes Agent 1.1.3, Git Bash и Python 3.14.9. Если опыт проводили раньше, на другой версии или на Mac, мы уточнили это в самом рецепте. Реплики для упражнений мы придумали, личные чаты не публикуем. Дата на странице — дата редакторской проверки, а не повторного запуска всех примеров. Не все переведённые запросы мы проверяли отдельно.</p>
+<p>Для опытов <a href="recipe-empty.ru.html">12</a> и <a href="recipe-png.ru.html">15</a> с клиентом ComfyUI возьми файлы <code>examples/generate.py.example</code>, <code>examples/klein-api.json.example</code> и <code>examples/test_generate.py</code> из одной ревизии <code>ffa6334f</code>. Запускай команды из корня проекта.</p>
+<ul class="refs">
+<li id="ref1"><a href="https://github.com/NousResearch/hermes-agent/pull/181535">[1] Hermes Agent · Предложение добавить проверку состояния обновления чатов</a></li>
+<li id="ref2"><a href="https://github.com/kettarry/hermes-lab/blob/ffa6334f06fe1addc6039efebf24987bb9fe13fd/src/content/workflow.md">[2] Hermes Lab · Работа над сайтом в Kanban</a></li>
+<li id="ref3"><a href="https://github.com/kettarry/hermes-lab/blob/ffa6334f06fe1addc6039efebf24987bb9fe13fd/src/content/lab.md">[3] Hermes Lab · Рендер с Mac</a></li>
+<li id="ref4"><a href="https://github.com/kettarry/hermes-lab/blob/ffa6334f06fe1addc6039efebf24987bb9fe13fd/src/content/decisions.md">[4] Hermes Lab · Решения первой версии</a></li>
+<li id="ref5"><a href="https://github.com/kettarry/hermes-lab/blob/ffa6334f06fe1addc6039efebf24987bb9fe13fd/src/content/link.md">[5] Hermes Lab · Что проверяет передача файлов</a></li>
+<li id="ref6"><a href="https://github.com/kettarry/hermes-lab/blob/ffa6334f06fe1addc6039efebf24987bb9fe13fd/src/content/index.md">[6] Hermes Lab · Измерения на двух компьютерах</a></li>
+<li id="ref7"><a href="https://github.com/kettarry/hermes-lab/blob/ffa6334f06fe1addc6039efebf24987bb9fe13fd/src/content/reproduce.md">[7] Hermes Lab · Как получить PNG по идентификатору задания</a></li>
+<li id="ref8"><a href="https://github.com/kettarry/hermes-lab/blob/ffa6334f06fe1addc6039efebf24987bb9fe13fd/examples/generate.py.example">[8] Hermes Lab · Клиент подготовки и отправки задания</a></li>
+<li id="ref9"><a href="https://github.com/kettarry/hermes-lab/blob/ffa6334f06fe1addc6039efebf24987bb9fe13fd/examples/test_generate.py">[9] Hermes Lab · Тесты клиента ComfyUI</a></li>
+</ul>
+
+<p class="intro">Ссылки на код и материалы первой версии ведут на ревизию <code>ffa6334f</code>. В запросах на изменение кода описаны предложения. Прежде чем пользоваться флагом, проверь справку своей версии.</p>
+<nav class="tail">
+
+<a href="index.ru.html#catalog">← К рецептам</a>
+<a href="index.ru.html">Журнал →</a>
+</nav>
+</div></div>
+</article>
+</div>
+
+</main>
+</div>
+</body>
+</html>

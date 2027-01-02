@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How to check whether a scheduled Hermes job ran · Hermes Lab</title>
+<meta name="description" content="No notification this morning? Check whether the job ran before trying to run it again. A repeat can send a second message. You’ll need an existing scheduled job in Hermes. Run the ">
+<link rel="alternate" hreflang="en" href="recipe-cron.html">
+<link rel="alternate" hreflang="ru" href="recipe-cron.ru.html">
+<script src="assets/preferences.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+</head>
+<body class="edition-page" id="top">
+<div class="site" id="toc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+<a class="wordmark" href="index.html"><span aria-hidden="true">[λ]</span> Hermes Lab</a>
+<nav aria-label="Main">
+<a href="index.html#catalog">All recipes</a>
+<a href="sources.html">Sources</a>
+<a class="git" href="https://github.com/kettarry/hermes-lab" rel="noreferrer" target="_blank">GitHub ↗</a>
+</nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Language">
+<a lang="en" aria-label="English" data-lang="en" href="recipe-cron.html" aria-current="page">EN</a>
+<a lang="ru" aria-label="Русский" data-lang="ru" href="recipe-cron.ru.html">RU</a>
+</div>
+<button id="theme" type="button" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"></path></g><path class="moon" d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><span></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="reading wrap">
+<article class="paper" id="recipe-cron">
+<div class="around"><div class="col">
+<nav class="crumb"><a href="index.html#catalog">← Back to recipes</a><span>Running tasks   /   10</span></nav>
+<h1>How to check whether a scheduled Hermes job ran</h1>
+<p class="stamp">Last reviewed <time datetime="2027-01-02">2027-01-02</time> · Hermes Agent 1.1.3</p>
+<p>No notification this morning? Check whether the job ran before trying to run it again. A repeat can send a second message.</p>
+<p>You’ll need an existing scheduled job in Hermes. Run the first two commands in the profile where you created it. Find the job ID in the list and use it in place of <code>JOB_ID</code> in the third command. None of these commands reruns the job.</p>
+<pre><code>hermes cron status
+hermes cron list --all
+hermes cron runs JOB_ID --limit 2
+</code></pre>
+<p>The last two runs of one of our maintenance jobs both showed <code>completed</code> and <code>delivery=nothing sent</code>. The job ran, but no message went out. Those two fields don’t tell you why. Check the notification rule and the recipient. If there’s no recent run at all, check the schedule first.</p>
+<h2>When you can skip the model</h2>
+<p>The help text for <code>hermes cron create --help</code> in version 1.1.3 lists two mutually exclusive modes:</p>
+<ul>
+<li><code>--script</code> with <code>--no-agent</code>. The script decides when to send a notification. Its output goes straight to the recipient without involving a model. If there’s no event to report, leave standard output empty.</li>
+<li><code>--monitor-script</code>. Use this if you want an explanation of what changed. Hermes compares the script’s output with the previous output and calls the model if even one byte differs.</li>
+</ul>
+<p class="intro">We checked the CLI help and two runs of an existing job. We didn’t create a schedule or test message delivery.</p>
+<nav class="tail">
+<a class="related" href="recipe-wait.html">Related: A background wait timed out. Is the command still running? →</a>
+<a href="index.html#catalog">← Back to recipes</a>
+<a href="sources.html">Sources →</a>
+</nav>
+</div></div>
+</article>
+</div>
+
+</main>
+</div>
+</body>
+</html>

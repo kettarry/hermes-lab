@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Git Bash can open a directory, but Python can’t find it at the same path · Hermes Lab</title>
+<meta name="description" content="In the Hermes terminal on Windows, we could use cd to enter a directory. When we passed the same path to a Python program, it couldn’t find the directory. Here’s how to check which">
+<link rel="alternate" hreflang="en" href="recipe-winpath.html">
+<link rel="alternate" hreflang="ru" href="recipe-winpath.ru.html">
+<script src="assets/preferences.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+</head>
+<body class="edition-page" id="top">
+<div class="site" id="toc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+<a class="wordmark" href="index.html"><span aria-hidden="true">[λ]</span> Hermes Lab</a>
+<nav aria-label="Main">
+<a href="index.html#catalog">All recipes</a>
+<a href="sources.html">Sources</a>
+<a class="git" href="https://github.com/kettarry/hermes-lab" rel="noreferrer" target="_blank">GitHub ↗</a>
+</nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Language">
+<a lang="en" aria-label="English" data-lang="en" href="recipe-winpath.html" aria-current="page">EN</a>
+<a lang="ru" aria-label="Русский" data-lang="ru" href="recipe-winpath.ru.html">RU</a>
+</div>
+<button id="theme" type="button" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"></path></g><path class="moon" d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><span></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="reading wrap">
+<article class="paper" id="recipe-winpath">
+<div class="around"><div class="col">
+<nav class="crumb"><a href="index.html#catalog">← Back to recipes</a><span>Tools and environment   /   14</span></nav>
+<h1>Git Bash can open a directory, but Python can’t find it at the same path</h1>
+<p class="stamp">Last reviewed <time datetime="2027-01-02">2027-01-02</time> · Hermes Agent 1.1.3</p>
+<p>In the Hermes terminal on Windows, we could use <code>cd</code> to enter a directory. When we passed the same path to a Python program, it couldn’t find the directory. Here’s how to check which path format Python recognizes.</p>
+<p>Run this test in the same <strong>Git Bash</strong> environment where the command failed. Use a directory on a local Windows drive. You’ll need a Windows installation of Python that you can run with <code>python</code>. This test won’t work in PowerShell.</p>
+<pre><code>pwd
+pwd -W
+python -I -B -S -c 'from pathlib import Path; import sys; print([Path(p).is_dir() for p in sys.argv[1:]])' &quot;$PWD&quot; &quot;$(pwd -W)&quot;
+</code></pre>
+<p>The first command shows the path in Bash format (<code>/c/…</code>), the second in Windows format (<code>C:/…</code>). The third passes both paths to Python in that order and checks whether each directory exists. We got <code>[False, True]</code>: Python recognized only the second path.</p>
+<p>If you get the same result, pass <code>"$(pwd -W)"</code> to the program or use a relative path after checking your working directory. You need the quotes if the path contains spaces.</p>
+<p class="tip">Got <code>[True, True]</code>? You haven’t reproduced this issue. Check the working directory for the command that failed and verify the filename. Don’t change Git Bash settings at random.</p>
+<nav class="tail">
+<a class="related" href="recipe-cleanup.html">Related: How to find files Git ignores before deleting a directory →</a>
+<a href="index.html#catalog">← Back to recipes</a>
+<a href="sources.html">Sources →</a>
+</nav>
+</div></div>
+</article>
+</div>
+
+</main>
+</div>
+</body>
+</html>

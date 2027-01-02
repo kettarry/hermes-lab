@@ -5,38 +5,18 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/kettarry/hermes-lab/ci.yml?branch=main&label=CI&style=flat)](https://github.com/kettarry/hermes-lab/actions/workflows/ci.yml?query=branch%3Amain)
 [![License](https://img.shields.io/github/license/kettarry/hermes-lab?style=flat)](LICENSE)
 
-**English** · [Русский](README.ru.md) | [Guide (RU)](https://kettarry.github.io/hermes-lab/) · [Setup (RU)](https://kettarry.github.io/hermes-lab/reproduce.html) · [Troubleshooting (RU)](https://kettarry.github.io/hermes-lab/troubleshooting.html)
+**English** · [Русский](README.ru.md) | [Read the journal](https://kettarry.github.io/hermes-lab/) · [Add a recipe](docs/guide.md) · [Original guide (RU)](https://kettarry.github.io/hermes-lab/archive.html)
 
-Send a ComfyUI workflow from a MacBook to a Windows PC with an RTX 4080. The Mac gets a PNG back. The model weights stay on the PC.
+Hermes Lab is a collection of practical recipes for Hermes Agent. Start with one chat. Each recipe gives you a prompt or command and a way to tell whether it worked.
 
-Nord and Grom, two Hermes agents, can also exchange messages over a separate A2A channel. Rendering does not require Hermes. Messaging does not require a GPU.
+## Try it: check a draft
 
-[![The Mac and Windows host, with separate paths for rendering and agent messages](docs/assets/diagrams/topology.svg)](https://kettarry.github.io/hermes-lab/)
+A meeting moved from 4 pm to 5 pm. Your invitation still says 4 pm and claims the recording is already available, though nobody has confirmed that. [Give Hermes the notes and the draft](https://kettarry.github.io/hermes-lab/recipe-check-draft.html). In our test, it flagged both claims. In a fresh chat it left the corrected invitation alone.
 
-## Choose a first test
+The site works offline: download the repository and open `docs/index.html`. You only need Python to rebuild it or run the Python examples. See the [author guide](docs/guide.md) for the build and checks.
 
-| Goal | Start here | Expected result |
-| --- | --- | --- |
-| Render on the PC | [GPU lab](docs/lab.html) | A PNG on the Mac |
-| Connect two agents | [Hermes pair](docs/hermes.html) | A reply from the other agent |
+## Original lab setup
 
-Review [SSH permissions](docs/link.html) before you start. Follow the [setup guide](docs/reproduce.html) for your test. For offline use, download the repository and open `docs/index.html`. The detailed guides and diagrams are in Russian.
+The [archived guide](docs/archive.html) describes a Windows GPU shared with a Mac and two agents exchanging messages. It records an earlier setup, not the current defaults. Read the [SSH permissions](docs/link.html) before following the [setup](docs/reproduce.html) or using the [examples](examples/README.md).
 
-## What we verified
-
-Two requests from the Mac produced two 1024 × 1024 PNGs. Nord received a reply from Grom and transferred a file to Grom’s storage with a SHA-256 check. In a separate local Windows test, Nord’s inbound bridge replied through DeepSeek. We also verified bridge startup at sign-in. [Test results and limits](https://kettarry.github.io/hermes-lab/index.html#что-удалось-проверить)
-
-## Build the guide
-
-Use Python 3.11 or later and GNU Make.
-
-```sh
-python -m pip install -r requirements.txt
-make ci
-```
-
-To rebuild only the HTML, run `python src/build.py`. Edit the [overview](src/content/index.md) and other pages in `src/content/`. Styles, JavaScript and SVG diagrams live in `docs/assets/`.
-
-This repository contains a guide, not an installer. Keep `.env` files, keys, live profiles, model weights and logs out of Git. The [license](LICENSE) covers the guide. Models and software have their own terms.
-
-[Examples](examples/README.md) · [Design decisions](docs/decisions.html) · [Kanban workflow](docs/workflow.html)
+This is an independent guide, not an installer. Keep `.env` files, keys, live profiles, model weights and logs out of Git. The [license](LICENSE) covers the guide. Models, software and [embedded fonts](docs/assets/fonts.css) have their own terms.

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self' data:; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Python exited successfully without running a single test · Hermes Lab</title>
+<meta name="description" content="ASK HERMES Show me the command, the number of tests that ran, and the name of the test that covers my case. Direct run No output Exit code 0. Python ran the file. With unittest tes">
+<link rel="alternate" hreflang="en" href="recipe-empty.html">
+<link rel="alternate" hreflang="ru" href="recipe-empty.ru.html">
+<script src="assets/preferences.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+</head>
+<body class="edition-page" id="top">
+<div class="site" id="toc">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast wrap">
+<a class="wordmark" href="index.html"><span aria-hidden="true">[λ]</span> Hermes Lab</a>
+<nav aria-label="Main">
+<a href="index.html#catalog">All recipes</a>
+<a href="sources.html">Sources</a>
+<a class="git" href="https://github.com/kettarry/hermes-lab" rel="noreferrer" target="_blank">GitHub ↗</a>
+</nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Language">
+<a lang="en" aria-label="English" data-lang="en" href="recipe-empty.html" aria-current="page">EN</a>
+<a lang="ru" aria-label="Русский" data-lang="ru" href="recipe-empty.ru.html">RU</a>
+</div>
+<button id="theme" type="button" hidden><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"></path></g><path class="moon" d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><span></span></button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="reading wrap">
+<article class="paper" id="recipe-empty">
+<div class="around"><div class="col">
+<nav class="crumb"><a href="index.html#catalog">← Back to recipes</a><span>Checking results   /   12</span></nav>
+<h1>Python exited successfully without running a single test</h1>
+<p class="stamp">Last reviewed <time datetime="2027-01-02">2027-01-02</time> · Hermes Agent 1.1.3</p>
+<p class="say"><b>ASK HERMES</b> Show me the command, the number of tests that ran, and the name of the test that covers my case.</p>
+<div class="comparison"><div><b class="micro">Direct run</b><div class="silent">No output</div><small>Exit code 0. Python ran the file.</small></div><div><b class="micro">With unittest</b><code>test_errors<br>test_forward<br>test_invalid_submission_response</code><small>Ran 3 tests  ·  OK</small></div></div>
+
+<p>While putting this collection together, we ran one of Hermes Lab’s own test files. Python exited with code 0 and printed nothing. The file contains three tests. Running the file directly calls none of them.<sup><a href="sources.html#ref9">[9]</a></sup></p>
+<p>To repeat the test, you’ll need Bash, Python 3.11 or later, and <a href="https://github.com/kettarry/hermes-lab/tree/ffa6334f06fe1addc6039efebf24987bb9fe13fd">a copy of Hermes Lab at revision ffa6334f</a>. No GPU required. Open a terminal in the project root.</p>
+<h2>Run the file directly</h2>
+<pre><code>python -B examples/test_generate.py -v
+</code></pre>
+<p>The output is empty. You won’t even see <code>Ran 0 tests</code> because the test runner never started.</p>
+<h2>Let unittest discover the tests</h2>
+<pre><code>python -B -m unittest discover -s examples -p 'test_generate.py' -v
+</code></pre>
+<p>The output now lists <code>test_errors</code>, <code>test_forward</code>, and <code>test_invalid_submission_response</code>, followed by <strong>Ran 3 tests</strong> and <strong>OK</strong>. The last test checks that the client won’t treat an HTTP 200 response as confirmation of a job submission if the response contains an empty ID.<sup><a href="sources.html#ref8">[8]</a></sup><sup><a href="sources.html#ref9">[9]</a></sup></p>
+<h2>Deliberately mistype the filename</h2>
+<pre><code>python -B -m unittest discover -s examples -p 'test_mistyped.py' -v
+</code></pre>
+<p>This time, <code>unittest</code> ran but found no tests. On Python 3.14.9, we got <code>Ran 0 tests</code>, <code>NO TESTS RAN</code>, and exit code 5. On other versions, check the test count and names first.</p>
+<p class="intro">These tests use a stub in place of the real HTTP client. They don’t check whether your computer can generate images.</p>
+<nav class="tail">
+<a class="related" href="recipe-png.html">Related: How to inspect a ComfyUI job without starting a render →</a>
+<a href="index.html#catalog">← Back to recipes</a>
+<a href="sources.html">Sources →</a>
+</nav>
+</div></div>
+</article>
+</div>
+
+</main>
+</div>
+</body>
+</html>
