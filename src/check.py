@@ -108,6 +108,8 @@ def check():
             if url.scheme in ('http', 'https'):
                 continue
             target = doc.path.parent / unquote(url.path) if url.path else doc.path
+            require(doc.path.suffix != '.md' or target.suffix.lower() != '.html',
+                    f'{doc.path}: link to the published page instead of the HTML source: {link}')
             require(not url.netloc and '..' not in target.parts and not target.is_absolute() and target.is_file(), f'{doc.path}: {link}')
             if url.fragment:
                 require(target in docs and unquote(url.fragment) in docs[target].ids, f'{doc.path}: {link}')

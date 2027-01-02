@@ -17,6 +17,6 @@ The site works offline: download the repository and open `docs/index.html`. You 
 
 ## Original lab setup
 
-The [archived guide](docs/archive.html) describes a Windows GPU shared with a Mac and two agents exchanging messages. It records an earlier setup, not the current defaults. Read the [SSH permissions](docs/link.html) before following the [setup](docs/reproduce.html) or using the [examples](examples/README.md).
+The [archived guide](https://kettarry.github.io/hermes-lab/archive.html) describes a Windows GPU shared with a Mac and two agents exchanging messages. It records an earlier setup, not the current defaults. Read the [SSH permissions](https://kettarry.github.io/hermes-lab/link.html) before following the [setup](https://kettarry.github.io/hermes-lab/reproduce.html) or using the [examples](examples/README.md).
 
 This is an independent guide, not an installer. Keep `.env` files, keys, live profiles, model weights and logs out of Git. The [license](LICENSE) covers the guide. Models, software and [embedded fonts](docs/assets/fonts.css) have their own terms.
